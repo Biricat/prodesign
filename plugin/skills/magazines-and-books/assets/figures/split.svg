@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 564" font-family="sans-serif" fill="#162d39">
+<title>Split an article while keeping its outside edges</title>
+<desc>One article spans 138 millimetres. In the second layout it is divided into two 66 millimetre columns with a 6 millimetre gap. The same heading spans both. A separate dates column stays 42 millimetres wide with a 6 millimetre gap on its left.</desc>
+<rect width="960" height="564" fill="white"/>
+<defs>
+  <g id="fixed">
+    <rect width="552" height="42" fill="#d2e6e3"/>
+    <text x="16" y="29" font-size="23" font-weight="bold">Orchard leases</text>
+    <rect x="576" width="168" height="147" fill="#f6e9d5"/>
+    <g font-size="19">
+      <text x="592" y="29" font-weight="bold">Dates</text>
+      <text x="592" y="62">8 May</text>
+      <text x="592" y="94">11 June</text>
+      <text x="592" y="126">2 July</text>
+    </g>
+    <path d="M576 164V176M576 170H744M744 164V176" stroke="#45565c" stroke-width="1.5"/>
+    <text x="660" y="198" font-size="18" text-anchor="middle">42 mm</text>
+  </g>
+</defs>
+<g transform="translate(108 0)">
+  <g stroke="#bcc7c8" stroke-width="1.5" stroke-dasharray="4 5">
+    <path d="M0 52V524M552 52V524M576 52V524M744 52V524"/>
+  </g>
+  <g font-size="23" font-weight="bold">
+    <text y="38">The story spans three grid columns</text>
+    <text y="306">The same story in two reading columns</text>
+  </g>
+  <g transform="translate(0 62)">
+    <use href="#fixed"/>
+    <path d="M0 64H552M0 79H552M0 94H552M0 109H552M0 124H552M0 139H332" stroke="#5b7377" stroke-width="6"/>
+    <path d="M0 164V176M0 170H552M552 164V176" stroke="#45565c" stroke-width="1.5"/>
+    <text x="276" y="198" font-size="18" text-anchor="middle">138 mm</text>
+  </g>
+  <g transform="translate(0 330)">
+    <use href="#fixed"/>
+    <path d="M0 64H264M0 79H264M0 94H264M0 109H264M0 124H264M0 139H264M288 64H552M288 79H552M288 94H552M288 109H552M288 124H552M288 139H476" stroke="#5b7377" stroke-width="6"/>
+    <rect x="264" y="54" width="24" height="92" fill="#f6dfb5"/>
+    <path d="M0 164V176M0 170H264M264 164V176M288 164V176M288 170H552M552 164V176" stroke="#45565c" stroke-width="1.5"/>
+    <path d="M276 145V178" stroke="#975312" stroke-width="2"/>
+    <g font-size="18" text-anchor="middle">
+      <text x="132" y="198">66 mm</text>
+      <text x="276" y="198" fill="#743c11">6 mm</text>
+      <text x="420" y="198">66 mm</text>
+    </g>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 740 418" fill="#172839" font-family="sans-serif">
+  <title>Three actions for one train ticket</title>
+  <desc>The labels stay fixed. Left, a repeated ticket leaves a small corner for the action. Right, the printer, download arrow and envelope occupy the full slot.</desc>
+  <rect width="740" height="418" fill="white"/>
+  <defs>
+    <g id="ticket">
+      <path d="M2 5H22V10a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4Z"/>
+      <path d="M8 6v2m0 2v2m0 2v2m0 2v1" stroke="white" stroke-width="1.3"/>
+      <rect x="15.5" y="15.5" width="9" height="9" rx="2" fill="white"/>
+    </g>
+    <g id="printer" stroke="#172839" stroke-width="2" fill="none">
+      <path d="M6 8V3H18V8M6 16H3V8H21V16H18M6 13H18V21H6Z"/>
+    </g>
+    <g id="tray" fill="none" stroke="#172839" stroke-width="2.4">
+      <path d="M12 2V15M6 9L12 15L18 9M3.2 15V20H20.8V15"/>
+    </g>
+    <g id="envelope" stroke="#172839" stroke-width="2" fill="none">
+      <rect x="3" y="5" width="18" height="14"/>
+      <path d="M3 6L12 13L21 6"/>
+    </g>
+    <g id="labels" font-size="23">
+      <text x="126" y="127">Print</text>
+      <text x="126" y="233">Download</text>
+      <text x="126" y="339">Email</text>
+    </g>
+  </defs>
+  <g font-size="24" font-weight="bold">
+    <text x="34" y="46">Action in a corner</text>
+    <text x="406" y="46">Action in the full slot</text>
+  </g>
+  <path d="M370 20V375M34 67H706" stroke="#bac7cd"/>
+  <use xlink:href="#labels"/>
+  <use xlink:href="#labels" x="372"/>
+  <g transform="translate(34 84) scale(3)">
+    <use xlink:href="#ticket"/>
+    <use xlink:href="#printer" transform="translate(16.4 16.4) scale(.3)"/>
+    <use xlink:href="#printer" x="124"/>
+  </g>
+  <g transform="translate(34 190) scale(3)">
+    <use xlink:href="#ticket"/>
+    <use xlink:href="#tray" transform="translate(16.4 16.4) scale(.3)"/>
+    <use xlink:href="#tray" x="124"/>
+  </g>
+  <g transform="translate(34 296) scale(3)">
+    <use xlink:href="#ticket"/>
+    <use xlink:href="#envelope" transform="translate(16.4 16.4) scale(.3)"/>
+    <use xlink:href="#envelope" x="124"/>
+  </g>
+</svg>

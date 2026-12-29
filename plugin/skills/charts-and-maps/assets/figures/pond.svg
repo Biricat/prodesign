@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="388" viewBox="0 0 1060 388" font-family="sans-serif" font-size="18" fill="#1c303f">
+<title>Pond depth at noon in May</title>
+<desc>Dots show the same three visits twice. Equal spacing conceals the eight days from the second visit to the third. Each rise was four centimetres.</desc>
+<rect width="1060" height="388" fill="white"/>
+<g transform="translate(0 0)">
+<text x="40" y="40" font-weight="bold" font-size="23">One step per visit</text>
+<text x="40" y="75" >Pond depth in cm</text>
+<text x="57" y="260" text-anchor="end">42</text>
+<path d="M74 254h400" stroke="#adc1d0"/>
+<text x="57" y="188" text-anchor="end">46</text>
+<path d="M74 182h400" stroke="#adc1d0"/>
+<text x="57" y="116" text-anchor="end">50</text>
+<path d="M74 110h400" stroke="#adc1d0"/>
+<circle cx="74" cy="254" r="8" fill="#00625f"/>
+<text x="74" y="290" text-anchor="middle">2 May</text>
+<circle cx="274" cy="182" r="8" fill="#00625f"/>
+<text x="274" y="290" text-anchor="middle">4 May</text>
+<circle cx="474" cy="110" r="8" fill="#00625f"/>
+<text x="474" y="290" text-anchor="middle">12 May</text>
+<path d="M74 307v10m0 -5h400m0 -5v10M274 307v10" fill="none" stroke="#334755" stroke-width="2"/>
+<text x="174" y="345" text-anchor="middle">2 days</text>
+<text x="374" y="345" text-anchor="middle">8 days</text>
+</g>
+<g transform="translate(530 0)">
+<text x="40" y="40" font-weight="bold" font-size="23">One step per day</text>
+<text x="40" y="75" >Pond depth in cm</text>
+<text x="57" y="260" text-anchor="end">42</text>
+<path d="M74 254h400" stroke="#adc1d0"/>
+<text x="57" y="188" text-anchor="end">46</text>
+<path d="M74 182h400" stroke="#adc1d0"/>
+<text x="57" y="116" text-anchor="end">50</text>
+<path d="M74 110h400" stroke="#adc1d0"/>
+<circle cx="74" cy="254" r="8" fill="#00625f"/>
+<text x="74" y="290" text-anchor="middle">2 May</text>
+<circle cx="154" cy="182" r="8" fill="#00625f"/>
+<text x="154" y="290" text-anchor="middle">4 May</text>
+<circle cx="474" cy="110" r="8" fill="#00625f"/>
+<text x="474" y="290" text-anchor="middle">12 May</text>
+<path d="M74 307v10m0 -5h400m0 -5v10M154 307v10" fill="none" stroke="#334755" stroke-width="2"/>
+<text x="114" y="345" text-anchor="middle">2 days</text>
+<text x="314" y="345" text-anchor="middle">8 days</text>
+</g>
+</svg>

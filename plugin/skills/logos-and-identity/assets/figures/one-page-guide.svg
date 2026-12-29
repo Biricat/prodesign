@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" font-family="Helvetica, Arial, sans-serif">
+<title>A guide on one page</title>
+<desc>A finished sheet for the made-up Haddle Ferry: mark with name and the room around it, the small version, three colours with their jobs, a pattern of hulls, type and tone, and two short lists of what stays and what may vary.</desc>
+<rect width="1200" height="850" fill="#FFFFFF"/>
+<text x="40" y="50" font-size="28" fill="#1F1F1F" font-weight="700">Haddle Ferry: how we look</text>
+<path d="M40 74H1160M40 400H1160M40 640H1160" stroke="#9A9A9A"/>
+<path transform="translate(40,90) scale(1)" fill="#8F2F1F" d="M10 30H46L82 210H10Z M230 30H194L158 210H230Z M69.6 92H170.4L163.2 128Q160.8 140 148.8 140H91.2Q79.2 140 76.8 128Z"/><g font-weight="700" font-size="104" fill="#1F3B3A"><text x="298" y="194">Haddle</text><text x="298" y="300">Ferry</text></g>
+<text x="760" y="116" font-size="21" fill="#1F1F1F" font-weight="700">Room</text>
+<text x="760" y="144" font-size="19" fill="#1F1F1F">On every side, one bank top:</text>
+<text x="760" y="170" font-size="19" fill="#1F1F1F">36 of the mark’s 220 width.</text>
+<text x="760" y="216" font-size="21" fill="#1F1F1F" font-weight="700">Small</text>
+<path transform="translate(760,236) scale(2)" fill="#8F2F1F" d="M0 1H3L5 15H0ZM16 1H13L11 15H16ZM4.9 5H11.1L10.5 9H5.5Z"/>
+<path transform="translate(806,252) scale(1)" fill="#8F2F1F" d="M0 1H3L5 15H0ZM16 1H13L11 15H16ZM4.9 5H11.1L10.5 9H5.5Z"/>
+<text x="836" y="266" font-size="19" fill="#1F1F1F">Under 24 px wide. Stitched:</text>
+<text x="836" y="292" font-size="19" fill="#1F1F1F">under 20 mm, try a sample.</text>
+<text x="760" y="340" font-size="21" fill="#1F1F1F" font-weight="700">Not</text>
+<text x="760" y="368" font-size="17" fill="#1F1F1F">Never stretch it. No outline, tilt or other colours.</text>
+<text x="40" y="436" font-size="21" fill="#1F1F1F" font-weight="700">Colour</text>
+<rect x="40" y="452" width="220" height="150" fill="#8F2F1F"/><text x="56" y="484" font-size="20" fill="#FFFFFF" font-weight="700">Oxide red</text><text x="56" y="512" font-size="18" fill="#FFFFFF">the mark, and signs</text><text x="56" y="586" font-size="18" fill="#FFFFFF">#8F2F1F</text><rect x="280" y="452" width="220" height="150" fill="#1F3B3A"/><text x="296" y="484" font-size="20" fill="#FFFFFF" font-weight="700">River</text><text x="296" y="512" font-size="18" fill="#FFFFFF">text, dark ground</text><text x="296" y="586" font-size="18" fill="#FFFFFF">#1F3B3A</text><rect x="520" y="452" width="220" height="150" fill="#F3EFE6"/><text x="536" y="484" font-size="20" fill="#1F1F1F" font-weight="700">Limewash</text><text x="536" y="512" font-size="18" fill="#1F1F1F">ground</text><text x="536" y="586" font-size="18" fill="#1F1F1F">#F3EFE6</text>
+<text x="820" y="436" font-size="21" fill="#1F1F1F" font-weight="700">Pattern: hulls, never cut</text>
+<g fill="#8F2F1F"><path transform="translate(820,452)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/><path transform="translate(904,452)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/><path transform="translate(988,452)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/><path transform="translate(1072,452)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/><path transform="translate(862,492)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/><path transform="translate(946,492)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/><path transform="translate(1030,492)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/><path transform="translate(820,532)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/><path transform="translate(904,532)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/><path transform="translate(988,532)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/><path transform="translate(1072,532)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/><path transform="translate(862,572)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/><path transform="translate(946,572)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/><path transform="translate(1030,572)" d="M0 0H50.4L46.8 18Q45.6 24 39.6 24H10.8Q4.8 24 3.6 18Z"/></g>
+<text x="40" y="676" font-size="21" fill="#1F1F1F" font-weight="700">Type</text>
+<text x="40" y="704" font-size="19" fill="#1F1F1F">System sans, bold, regular.</text>
+<text x="40" y="730" font-size="19" fill="#1F1F1F">Times in a table: digits</text>
+<text x="40" y="756" font-size="19" fill="#1F1F1F">of equal width.</text>
+<text x="330" y="676" font-size="21" fill="#1F1F1F" font-weight="700">Tone</text>
+<text x="330" y="704" font-size="19" fill="#1F1F1F">Time and price first.</text>
+<text x="330" y="730" font-size="19" fill="#1F1F1F">“Next ferry 10:20. Nobody here?</text>
+<text x="330" y="756" font-size="19" fill="#1F1F1F">Ring the bell.”</text>
+<text x="630" y="676" font-size="21" fill="#1F1F1F" font-weight="700">Stays</text>
+<text x="630" y="704" font-size="19" fill="#1F1F1F">The mark’s shape.</text>
+<text x="630" y="730" font-size="19" fill="#1F1F1F">Red for mark and signs.</text>
+<text x="630" y="756" font-size="19" fill="#1F1F1F">Time first.</text>
+<text x="890" y="676" font-size="21" fill="#1F1F1F" font-weight="700">May vary</text>
+<text x="890" y="704" font-size="19" fill="#1F1F1F">Pictures and posters.</text>
+<text x="890" y="730" font-size="19" fill="#1F1F1F">Size of the pattern.</text>
+<text x="890" y="756" font-size="19" fill="#1F1F1F">The ground, see below.</text>
+<text x="40" y="794" font-size="19" fill="#1F1F1F"><tspan font-weight="700">Pairs that work:</tspan> red or river on white and limewash, limewash on river. Never red on river, it has 1.49 to 1.</text>
+<text x="40" y="830" font-size="18" fill="#4A4A4A">Files and questions: the ferry office. Checked once a year, in March.</text>
+</svg>

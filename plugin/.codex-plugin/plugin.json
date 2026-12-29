@@ -1,0 +1,6 @@
+{
+  "name": "prodesign",
+  "version": "0.1.0",
+  "description": "Helps agents design well: interfaces, apps, type, colour, logos, icons, posters, print, charts, signs and pictures. Asks what matters, remembers your decisions in the project, reuses what you have, and checks the result.",
+  "skills": "./skills/"
+}

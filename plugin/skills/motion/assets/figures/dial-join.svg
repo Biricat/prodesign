@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 428" font-family="sans-serif" fill="#192F3E">
+<title>Check the first step of the next turn</title>
+<desc>A dark screw rotates clockwise with a dial in steps of 30 degrees. The top row crosses the join in one step. The bottom row has an extra end frame at 360 degrees, repeating the twelve o'clock position.</desc>
+<rect width="940" height="428" fill="white"/>
+<defs>
+<g id="dial" stroke="#234961">
+<circle r="45" fill="#EFF4F6" stroke-width="2.5"/>
+<path d="M0 -45 V-40 M0 40 V45 M-45 0 H-40 M40 0 H45" stroke-width="2"/>
+<circle r="5" fill="white" stroke-width="2"/>
+<circle cy="-32" r="8" fill="#913812" stroke="none"/>
+</g>
+</defs>
+<text x="34" y="39" font-size="25" font-weight="bold">Follow the screw across the join</text>
+<path d="M620 69 V395" stroke="#637A8C" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="598" y="83" font-size="17" text-anchor="end">End</text>
+<text x="642" y="83" font-size="17">Next turn</text>
+<text x="34" y="149" font-size="21" font-weight="bold">Even steps</text>
+<text x="34" y="178" font-size="18">30° each time</text>
+<text x="34" y="313" font-size="21" font-weight="bold">Extra frame</text>
+<text x="34" y="342" font-size="18">A pause at the top</text>
+<g>
+<use href="#dial" transform="translate(395 149) rotate(300)"/>
+<use href="#dial" transform="translate(545 149) rotate(330)"/>
+<use href="#dial" transform="translate(695 149)"/>
+<use href="#dial" transform="translate(845 149) rotate(30)"/>
+<use href="#dial" transform="translate(245 313) rotate(300)"/>
+<use href="#dial" transform="translate(395 313) rotate(330)"/>
+<use href="#dial" transform="translate(545 313) rotate(360)"/>
+<use href="#dial" transform="translate(695 313)"/>
+<use href="#dial" transform="translate(845 313) rotate(30)"/>
+</g>
+<g text-anchor="middle" font-size="19">
+<text x="395" y="223">300°</text><text x="545" y="223">330°</text><text x="695" y="223">0°</text><text x="845" y="223">30°</text>
+<text x="245" y="387">300°</text><text x="395" y="387">330°</text><text x="545" y="387" font-weight="bold">360°</text><text x="695" y="387" font-weight="bold">0°</text><text x="845" y="387">30°</text>
+</g>
+<path d="M545 259 V248 H695 V259" fill="none" stroke="#913812" stroke-width="2"/>
+</svg>

@@ -1,0 +1,267 @@
+{
+ "iphone-app": {
+  "title": "A whole iPhone app",
+  "for": "audit my iOS app, check the UX and UI of my app for iPhone, what is wrong with my app",
+  "areas": [
+   "purpose",
+   "main-tasks",
+   "flows",
+   "finding-the-way",
+   "iphone",
+   "touch-and-press",
+   "typing-and-forms",
+   "moments",
+   "words",
+   "order-and-space",
+   "type",
+   "colour",
+   "icons-and-pictures",
+   "movement-and-answers",
+   "everyone",
+   "one-product",
+   "character",
+   "money-and-trust",
+   "figures"
+  ],
+  "if": {
+   "typing-and-forms": "people put something in",
+   "money-and-trust": "it sells or shares something, has accounts or asks for permissions",
+   "figures": "it shows charts, statistics or progress"
+  }
+ },
+ "android-app": {
+  "title": "A whole Android app",
+  "for": "audit my Android app",
+  "areas": [
+   "purpose",
+   "main-tasks",
+   "flows",
+   "finding-the-way",
+   "android",
+   "touch-and-press",
+   "typing-and-forms",
+   "moments",
+   "words",
+   "order-and-space",
+   "type",
+   "colour",
+   "icons-and-pictures",
+   "movement-and-answers",
+   "everyone",
+   "one-product",
+   "character",
+   "money-and-trust",
+   "figures"
+  ],
+  "if": {
+   "typing-and-forms": "people put something in",
+   "money-and-trust": "it sells or shares something, has accounts or asks for permissions",
+   "figures": "it shows charts, statistics or progress"
+  }
+ },
+ "phone-app": {
+  "title": "An app for iPhone and Android",
+  "for": "audit our Flutter or React Native app on both phones",
+  "areas": [
+   "purpose",
+   "main-tasks",
+   "flows",
+   "finding-the-way",
+   "iphone",
+   "android",
+   "touch-and-press",
+   "typing-and-forms",
+   "moments",
+   "words",
+   "order-and-space",
+   "type",
+   "colour",
+   "icons-and-pictures",
+   "movement-and-answers",
+   "everyone",
+   "one-product",
+   "character",
+   "money-and-trust",
+   "figures"
+  ],
+  "if": {
+   "typing-and-forms": "people put something in",
+   "money-and-trust": "it sells or shares something, has accounts or asks for permissions",
+   "figures": "it shows charts, statistics or progress"
+  }
+ },
+ "site": {
+  "title": "A website or web app",
+  "for": "audit my website, shop, dashboard or web app",
+  "areas": [
+   "purpose",
+   "main-tasks",
+   "flows",
+   "finding-the-way",
+   "web",
+   "touch-and-press",
+   "typing-and-forms",
+   "moments",
+   "words",
+   "order-and-space",
+   "type",
+   "colour",
+   "icons-and-pictures",
+   "movement-and-answers",
+   "everyone",
+   "one-product",
+   "character",
+   "money-and-trust",
+   "figures"
+  ],
+  "if": {
+   "typing-and-forms": "people put something in",
+   "money-and-trust": "it sells or shares something, has accounts or asks for permissions",
+   "figures": "it shows charts, statistics or progress"
+  }
+ },
+ "screen": {
+  "title": "One screen or page",
+  "for": "what is wrong with this screen, review my settings page",
+  "areas": [
+   "purpose",
+   "order-and-space",
+   "touch-and-press",
+   "typing-and-forms",
+   "moments",
+   "words",
+   "type",
+   "colour",
+   "icons-and-pictures",
+   "movement-and-answers",
+   "everyone",
+   "one-product",
+   "money-and-trust",
+   "figures"
+  ],
+  "if": {
+   "typing-and-forms": "people put something in",
+   "money-and-trust": "it sells or shares something, has accounts or asks for permissions",
+   "figures": "it shows charts, statistics or progress"
+  }
+ },
+ "task": {
+  "title": "One task from start to finish",
+  "for": "audit our sign-up, why do people give up at checkout, check the booking flow",
+  "areas": [
+   "main-tasks",
+   "flows",
+   "finding-the-way",
+   "typing-and-forms",
+   "touch-and-press",
+   "moments",
+   "words",
+   "movement-and-answers",
+   "everyone",
+   "money-and-trust"
+  ],
+  "if": {
+   "typing-and-forms": "people put something in",
+   "money-and-trust": "it sells or shares something, has accounts or asks for permissions"
+  }
+ },
+ "look": {
+  "title": "Only how it looks",
+  "for": "does the design look good, visual audit, why does it look cheap",
+  "areas": [
+   "order-and-space",
+   "type",
+   "colour",
+   "icons-and-pictures",
+   "one-product",
+   "character"
+  ],
+  "if": {}
+ },
+ "access": {
+  "title": "Whether everyone can use it",
+  "for": "accessibility audit, can blind people use it, large text",
+  "areas": [
+   "everyone",
+   "touch-and-press",
+   "type",
+   "colour",
+   "typing-and-forms",
+   "moments",
+   "movement-and-answers",
+   "words"
+  ],
+  "if": {
+   "typing-and-forms": "people put something in"
+  }
+ },
+ "brand": {
+  "title": "A brand and its things",
+  "for": "audit our logo, our brand, does everything we make belong together",
+  "areas": [
+   "mark",
+   "colour",
+   "type",
+   "icons-and-pictures",
+   "words",
+   "one-product",
+   "character",
+   "message"
+  ],
+  "if": {
+   "message": "there are flyers, posters or adverts"
+  }
+ },
+ "printed-piece": {
+  "title": "A poster, flyer, label, pack or booklet",
+  "for": "check this flyer before it is printed, audit our packaging, our brochure",
+  "areas": [
+   "message",
+   "order-and-space",
+   "words",
+   "type",
+   "colour",
+   "icons-and-pictures",
+   "long-pages",
+   "figures",
+   "everyone",
+   "ready-to-print"
+  ],
+  "if": {
+   "long-pages": "it has more than four pages",
+   "figures": "it shows charts",
+   "icons-and-pictures": "it has pictures or signs"
+  }
+ },
+ "report": {
+  "title": "A report, dashboard or set of charts",
+  "for": "audit our annual report, is this dashboard any good",
+  "areas": [
+   "purpose",
+   "figures",
+   "long-pages",
+   "order-and-space",
+   "words",
+   "type",
+   "colour",
+   "everyone"
+  ],
+  "if": {
+   "long-pages": "it has pages to read, not one screen"
+  }
+ },
+ "building": {
+  "title": "Signs in a building or an exhibition",
+  "for": "people get lost here, audit our signs",
+  "areas": [
+   "signs",
+   "message",
+   "words",
+   "type",
+   "colour",
+   "icons-and-pictures",
+   "everyone"
+  ],
+  "if": {}
+ }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="Helvetica, Arial, sans-serif">
+<title>Three ideas in one colour</title>
+<desc>Three black drawings of similar weight, each with the fact it comes from and its weak point: an H made of two banks and a hull, a bell whose clapper is a hull, and the name with a cable line through it.</desc>
+<rect width="1200" height="500" fill="#FFFFFF"/>
+<text x="40" y="48" font-size="24" fill="#1F1F1F" font-weight="700">A. The crossing</text>
+<text x="430" y="48" font-size="24" fill="#1F1F1F" font-weight="700">B. The bell</text>
+<text x="820" y="48" font-size="24" fill="#1F1F1F" font-weight="700">C. The name on its cable</text>
+<path transform="translate(40,100) scale(1)" fill="#111111" d="M10 30H46L82 210H10Z M230 30H194L158 210H230Z M69.6 92H170.4L163.2 128Q160.8 140 148.8 140H91.2Q79.2 140 76.8 128Z"/>
+<path transform="translate(430,100) scale(1)" fill="#111111" d="M120 22A13 13 0 0 1 133 35C133 37 132.7 39 132 41C164 48 180 72 180 104V134C180 148 186 156 198 166V176H42V166C54 156 60 148 60 134V104C60 72 76 48 108 41C107.3 39 107 37 107 35A13 13 0 0 1 120 22ZM84 187H156L149 206Q146 214 137 214H103Q94 214 91 206Z"/>
+<g transform="translate(828,262)"><text font-size="76" font-weight="700" fill="#111111">HADDLE</text><path d="M-8 -45H345V-39H-8Z" fill="#FFFFFF"/></g>
+<text x="40" y="384" font-size="19" fill="#1F1F1F">From: two steep banks, one hull.</text>
+<text x="40" y="411" font-size="19" fill="#1F1F1F">Weak: it needs the name beside it</text>
+<text x="40" y="438" font-size="19" fill="#1F1F1F">until people know it.</text>
+<text x="430" y="384" font-size="19" fill="#1F1F1F">From: you ring to call the ferry.</text>
+<text x="430" y="411" font-size="19" fill="#1F1F1F">Weak: on a phone a bell means</text>
+<text x="430" y="438" font-size="19" fill="#1F1F1F">“you have a message”.</text>
+<text x="820" y="384" font-size="19" fill="#1F1F1F">From: the cable over the river.</text>
+<text x="820" y="411" font-size="19" fill="#1F1F1F">Weak: too long for a small square,</text>
+<text x="820" y="438" font-size="19" fill="#1F1F1F">the line closes up first.</text>
+<path d="M405 30V470M795 30V470" stroke="#C9C9C9" stroke-width="1"/>
+</svg>

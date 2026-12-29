@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 580" font-family="sans-serif" fill="#162D38">
+  <title>Where does the right arrow send you?</title>
+  <desc>Two corridor plans seen from above. Start at the bottom and walk north. An early right arrow sends visitors into the shop. Giving the shop as a landmark and placing the turn instruction beyond it leads to the studios.</desc>
+  <rect width="1020" height="580" fill="#fff"/>
+  <defs>
+    <g id="plan">
+      <path d="M52 485V105H445V193H190V302H445V390H190V485" fill="#EEF2F3"/>
+      <path d="M52 485V105H445V193H190V302H445V390H190V485M190 105V123M190 175V193M190 302V320M190 372V390" fill="none" stroke="#455C67" stroke-width="5"/>
+      <g font-size="24"><text x="287" y="157">Studios</text><text x="287" y="354">Shop</text></g>
+      <text x="120" y="524" font-size="22" text-anchor="middle">Start</text>
+      <g font-size="19" fill="#455C67"><text x="216" y="219">10 m</text><text x="216" y="416">4 m</text></g>
+    </g>
+  </defs>
+  <g transform="translate(18 0)">
+    <text x="32" y="56" font-size="27" font-weight="bold">Turn at the first opening?</text>
+    <use href="#plan"/>
+    <g fill="none" stroke="#A53A24" stroke-width="7"><path d="M114 484V346H257M238 327L257 346L238 365"/></g>
+    <path d="M44 444H201" stroke="#A53A24" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="216" y="453" font-size="23" fill="#A53A24">Studios →</text>
+    <path d="M114 346V149H257M238 130L257 149L238 168" fill="none" stroke="#A53A24" stroke-width="4" stroke-dasharray="8 7"/>
+  </g>
+  <path d="M491 28V535" stroke="#CAD4D9" stroke-width="2"/>
+  <g transform="translate(510 0)">
+    <text x="32" y="56" font-size="27" font-weight="bold">Name what to pass first</text>
+    <use href="#plan"/>
+    <path d="M114 484V149H257M238 130L257 149L238 168" fill="none" stroke="#006F61" stroke-width="7"/>
+    <path d="M44 444H201M44 259H201" stroke="#006F61" stroke-width="2" stroke-dasharray="5 5"/>
+    <g font-size="23" fill="#006F61"><text x="216" y="453">Studios past shop</text><text x="216" y="267">Studios →</text></g>
+  </g>
+</svg>

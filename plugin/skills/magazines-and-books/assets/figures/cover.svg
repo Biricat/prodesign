@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 443" fill="#162d39" font-family="sans-serif">
+<title>The third line can use the space below the issue number</title>
+<desc>The first two title lines occupy 115 millimetres. A gap of 5 millimetres separates them from issue 18 in a 30 millimetre panel. Once below the number, the third line has 150 millimetres.</desc>
+<rect width="900" height="443" fill="white"/>
+<g transform="translate(75 0)">
+  <g stroke="#45565c" stroke-width="1.5" fill="none">
+    <path d="M0 62V76M0 69H575M575 62V76M600 62V76M600 69H750M750 62V76"/>
+    <path d="M0 364V378M0 371H750M750 364V378"/>
+  </g>
+  <path d="M587.5 49V78" stroke="#975312" stroke-width="2"/>
+  <g text-anchor="middle" font-size="22">
+    <text x="287.5" y="40">115 mm</text>
+    <text x="587.5" y="40" fill="#743c11">5 mm</text>
+    <text x="675" y="40">30 mm</text>
+    <text x="375" y="410">150 mm</text>
+  </g>
+  <path d="M0 86H575V262H750V349H0Z" fill="#d2e6e3"/>
+  <rect x="575" y="86" width="25" height="176" fill="#f6dfb5"/>
+  <rect x="600" y="86" width="150" height="176" fill="#162d39"/>
+  <text x="675" y="133" font-size="22" fill="white" text-anchor="middle">Issue</text>
+  <text x="675" y="228" font-size="93" fill="white" font-weight="bold" text-anchor="middle">18</text>
+  <path d="M575 262V278M575 335V349" stroke="#66797a" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <g font-size="63">
+    <text x="18" y="157">Who bakes</text>
+    <text x="18" y="238">the bread</text>
+    <text x="18" y="323">for the morning trains?</text>
+  </g>
+</g>
+</svg>

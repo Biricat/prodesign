@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" font-family="sans-serif" fill="#162d39">
+<title>The answer moves behind the turn</title>
+<desc>In the top row pages 6 and 7 show the question and the bakery together. In the bottom row page 7 asks the question and page 8 gives the answer on the reverse of the same leaf. The map moves from page 8 to page 6.</desc>
+<rect width="960" height="505" fill="white"/>
+<defs>
+  <g id="spread">
+    <rect width="380" height="160" fill="#f5f6f5" stroke="#869398"/>
+    <path d="M190 0V160" stroke="#45565c" stroke-width="2"/>
+  </g>
+  <g id="map">
+    <path d="M24 19H166V96H24Z" fill="#e0e7e6"/>
+    <path d="M24 76L166 34M48 19L92 96M124 19V96" fill="none" stroke="white" stroke-width="7"/>
+    <circle cx="66" cy="64" r="6" fill="#152d39"/>
+    <text x="95" y="122">Map</text>
+  </g>
+  <g id="question">
+    <rect x="24" y="19" width="142" height="77" fill="#f6dfb5"/>
+    <path d="M73 96V46Q95 17 117 46V96" stroke="#633616" stroke-width="4" fill="none"/>
+    <text x="95" y="80" font-size="34" fill="#633616" font-weight="bold">?</text>
+    <text x="95" y="122">Which shop?</text>
+  </g>
+  <g id="answer">
+    <rect x="24" y="19" width="142" height="77" fill="#c6e7e1"/>
+    <path d="M52 96V64Q71 40 90 64V96M102 59H141V81H102Z" stroke="#105350" stroke-width="3" fill="none"/>
+    <path d="M44 34H148L155 50H37Z" fill="#105350"/>
+    <text x="95" y="122">The bakery</text>
+  </g>
+  <g id="today">
+    <rect x="24" y="19" width="142" height="77" fill="#e0e7e6"/>
+    <path d="M52 96V64Q71 40 90 64V96M102 59H141V81H102ZM102 70H141M121 59V81M42 35H151" stroke="#45565c" stroke-width="3" fill="none"/>
+    <text x="95" y="122">Today</text>
+  </g>
+  <g id="row">
+    <use href="#spread"/><use href="#spread" x="500"/>
+    <g font-size="17">
+      <text x="22" y="149">6</text><text x="358" y="149">7</text>
+      <text x="522" y="149">8</text><text x="858" y="149">9</text>
+      <text x="440" y="75">Turn</text>
+      <path d="M410 90H468L458 82M468 90L458 98" stroke="#45565c" fill="none" stroke-width="2"/>
+    </g>
+  </g>
+</defs>
+<g font-size="24" font-weight="bold">
+  <text x="40" y="40">The answer is already in sight</text>
+  <text x="40" y="280">The reader turns the page to see the answer</text>
+</g>
+<g font-size="20" text-anchor="middle">
+  <g transform="translate(40 62)">
+    <use href="#row"/><use href="#question"/><use href="#answer" x="190"/><use href="#map" x="500"/><use href="#today" x="690"/>
+  </g>
+  <g transform="translate(40 302)">
+    <use href="#row"/><use href="#map"/><use href="#question" x="190"/><use href="#answer" x="500"/><use href="#today" x="690"/>
+  </g>
+</g>
+</svg>

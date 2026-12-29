@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Helvetica, Arial, sans-serif">
+<title>Move the middle colour</title>
+<desc>The page and the price tag are the same in both. Only the card between them is lighter on the right, and the tag stands out more.</desc>
+<rect width="820" height="420" fill="#FFFFFF"/>
+<g transform="translate(30 0)"><text x="0" y="48" font-size="24" fill="#1F1F1F" >Card as it was</text><rect y="70" width="360" height="280" fill="#F4EFE6"/><rect x="50" y="110" width="260" height="200" rx="10" fill="#D9B98A"/><rect x="180" y="135" width="105" height="56" rx="6" fill="#B5502B"/><text x="232" y="171" font-size="26" fill="#FFFFFF" text-anchor="middle" font-weight="700">€ 49</text><text x="0" y="388" font-size="21" fill="#1F1F1F" >Tag on card: 2.7 to 1</text></g>
+<g transform="translate(430 0)"><text x="0" y="48" font-size="24" fill="#1F1F1F" >Card moved towards the page</text><rect y="70" width="360" height="280" fill="#F4EFE6"/><rect x="50" y="110" width="260" height="200" rx="10" fill="#E9D8BD"/><rect x="180" y="135" width="105" height="56" rx="6" fill="#B5502B"/><text x="232" y="171" font-size="26" fill="#FFFFFF" text-anchor="middle" font-weight="700">€ 49</text><text x="0" y="388" font-size="21" fill="#1F1F1F" >Tag on card: 3.6 to 1</text></g>
+</svg>

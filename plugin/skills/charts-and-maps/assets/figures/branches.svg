@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="362" viewBox="0 0 360 362" font-family="sans-serif" font-size="15" fill="#162f42">
+<title>Mill Road branches</title>
+<desc>North is up. West of Park Lane, entrance 1 at 14 Mill Road serves the library. East of Park Lane, entrance 2 at 18 Mill Road serves both the parcel desk and the tool counter.</desc>
+<rect width="360" height="362" fill="white"/>
+<text x="16" y="29" font-size="21" font-weight="bold">Mill Road branches</text>
+<text x="16" y="52">Sample plan, not to scale</text>
+<g fill="#e6edee" stroke="#b0c1c6">
+<path d="M16 72H158V159H16Z M202 72H344V159H202Z M16 203H344V223H16Z"/>
+</g>
+<path d="M36 100H124V158H36Z M231 100H319V158H231Z" fill="#bed0d6"/>
+<path d="M315 56V27M308 35L315 23L322 35" fill="none" stroke="#162f42" stroke-width="2"/>
+<text x="327" y="35">N</text>
+<g text-anchor="middle">
+<text transform="translate(185 116) rotate(-90)">Park Lane</text>
+<text x="180" y="187">Mill Road</text>
+</g>
+<g fill="#005852">
+<circle cx="80" cy="159" r="13"/><circle cx="275" cy="159" r="13"/>
+<circle cx="30" cy="254" r="13"/><circle cx="30" cy="302" r="13"/>
+</g>
+<g text-anchor="middle" fill="white" font-weight="bold">
+<text x="80" y="164">1</text><text x="275" y="164">2</text>
+<text x="30" y="259">1</text><text x="30" y="307">2</text>
+</g>
+<text x="54" y="250" font-weight="bold">Library</text>
+<text x="54" y="271">14 Mill Road</text>
+<text x="54" y="298" font-weight="bold">Parcel desk and tool counter</text>
+<text x="54" y="319">18 Mill Road, shared entrance</text>
+</svg>

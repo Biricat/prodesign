@@ -1,0 +1,17 @@
+{
+  "name": "prodesign",
+  "description": "Design audits and design skills for AI coding agents",
+  "owner": { "name": "Alok", "url": "https://github.com/Biricat" },
+  "plugins": [
+    {
+      "name": "prodesign",
+      "source": "./plugin",
+      "description": "Audits apps, websites and printed pieces with a reason for every finding, and helps agents design well: flows, screens, words, type, colour, logos, posters, print, charts and signs.",
+      "author": { "name": "Alok", "url": "https://github.com/Biricat" },
+      "homepage": "https://github.com/Biricat/prodesign",
+      "repository": "https://github.com/Biricat/prodesign",
+      "license": "MIT",
+      "keywords": ["design", "ux", "ui", "audit", "accessibility"]
+    }
+  ]
+}

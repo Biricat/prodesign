@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 770 315" fill="#172839" font-family="sans-serif" text-anchor="middle">
+  <title>Make the slash readable through a solid shape</title>
+  <desc>Three matching speech bubbles. The middle one has a slash that disappears where the two shapes overlap. A gap along the upper edge reveals the slash on the right.</desc>
+  <rect width="770" height="315" fill="white"/>
+  <defs>
+    <path id="bubble" d="M6 5H18Q21 5 21 8V15Q21 18 18 18H11L6 22V18Q3 18 3 15V8Q3 5 6 5Z"/>
+    <path id="slash" d="M2 3L3 2L22 21L21 22Z"/>
+    <clipPath id="opening">
+      <path d="M3 0H24V21ZM0 0H1L24 23V24H0Z"/>
+    </clipPath>
+  </defs>
+  <g font-weight="bold" font-size="22">
+    <text x="131" y="47">Replies</text>
+    <text x="385" y="47">Slash added</text>
+    <text x="639" y="47">Gap cut</text>
+  </g>
+  <g transform="translate(35 70) scale(8)">
+    <use xlink:href="#bubble"/>
+  </g>
+  <g transform="translate(289 70) scale(8)">
+    <use xlink:href="#bubble"/>
+    <use xlink:href="#slash"/>
+  </g>
+  <g transform="translate(543 70) scale(8)">
+    <g clip-path="url(#opening)"><use xlink:href="#bubble"/></g>
+    <use xlink:href="#slash"/>
+  </g>
+  <g font-size="18">
+    <text x="131" y="286">One solid body</text>
+    <text x="385" y="286">Only the ends show</text>
+    <text x="639" y="286">One edge stays clear</text>
+  </g>
+</svg>

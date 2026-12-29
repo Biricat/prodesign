@@ -1,0 +1,463 @@
+#!/usr/bin/env python3
+"""Find design guidance, inspect a product and remember project decisions."""
+import argparse
+import datetime
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "hooks"))
+import store  # noqa: E402
+
+
+def find_guidance(args):
+    import cards
+    found = cards.find(" ".join(args.query))
+    if found == "No match.":
+        found += " Try other words in English, or open a skill from the table in prodesign."
+    print(found)
+
+
+def show_guidance(args):
+    import cards
+    try:
+        print(cards.show(args.id))
+    except KeyError:
+        sys.exit(f"Unknown card or reference. Use {store.command()} find with a task or topic.")
+
+
+def line(entry):
+    area = f" ({entry['area']})" if entry.get("area") else ""
+    state = {"waiting": f"  WAITING for {entry.get('waits_for')}", "declined": "  DECLINED"}.get(entry.get("state"), "")
+    return f"{entry['id']}  [{store.source(entry)}]{area} {entry['text']}{state}"
+
+
+def need_words(folder, said, action):
+    """Agents may not speak for the user: the words must be in the user's own messages."""
+    if not said or not store.was_said(folder, said):
+        sys.exit(f"Not {action}. Quote the user's exact words with --said. They are not in the user's messages.")
+
+
+def for_user_only(said, action):
+    """Loosening a check or sharing words is the user's call: quote them, or be a person at a keyboard."""
+    if said:
+        need_words(store.find(os.getcwd()), said, action)
+    elif not sys.stdin.isatty():
+        sys.exit(f"Not {action}. Only the user can decide this. Quote them with --said.")
+
+
+def settings(args):
+    cwd, mine = os.getcwd(), store.read_settings(store.personal())
+    if args.name:
+        if args.name not in store.SETTINGS:
+            sys.exit(f"There is no setting {args.name}. They are: {', '.join(store.SETTINGS)}")
+        allowed = store.SETTINGS[args.name][0]
+        if args.value not in (*allowed, "usual"):
+            sys.exit(f"{args.name} can be: {', '.join(allowed)}, or usual to go back.")
+        for_user_only(args.said, "changed")
+        folder = store.create(cwd) if args.project else store.personal()
+        store.save_setting(folder, args.name, None if args.value == "usual" else args.value)
+        mine = store.read_settings(store.personal())
+    theirs = store.read_settings(store.find(cwd))
+    for name, value in store.settings(cwd).items():
+        source = "yours, in every project" if name in mine else "this project" if name in theirs else "usual"
+        print(f"{name}: {value} ({source}). {store.SETTINGS[name][2]}")
+
+
+def decide(args):
+    if args.personal and not args.said:
+        sys.exit("Not saved. A personal rule needs the user's own words. Use --said.")
+    folder = store.personal() if args.personal else store.create(os.getcwd())
+    os.makedirs(folder, exist_ok=True)
+    if args.said and not store.was_said(store.find(os.getcwd()) or folder, args.said):
+        sys.exit("Not saved. Those words are not in the user's messages. Quote them exactly, "
+                 "or save it as your own guess with --guess.")
+    if args.never:
+        if not args.said:
+            sys.exit("Not saved. Only something the user said can block changes. Use --said.")
+        if not args.allowed:
+            sys.exit("Not saved. Give one example that must stay allowed, with --allowed \"box-shadow: none\".")
+        try:
+            blocked = re.search(args.never, args.allowed, re.I)
+        except re.error as error:
+            sys.exit(f"Not saved. --never is not a valid pattern: {error}")
+        if blocked:
+            sys.exit(f"Not saved. The pattern would also block your allowed example: {args.allowed}")
+    before = next((e for e in store.decisions(folder) if e["id"] == args.replaces), {})
+    if args.replaces and not before:
+        sys.exit(f"Not saved. There is no current decision {args.replaces}.")
+    if args.check_on:
+        try:
+            datetime.date.fromisoformat(args.check_on)
+        except ValueError:
+            sys.exit("Not saved. --check-on needs a date such as 2027-01-31.")
+    entry = {"id": store.new_id(folder, args.text), "at": store.now(), "text": args.text,
+             "by": "user" if args.said else "guess"}
+    if store.person(folder):
+        entry["who"] = store.person(folder)
+    area = str((before if before else {"area": args.area}).get("area") or "").lower()
+    if area:
+        entry["area"] = area
+    owner = "" if args.personal else store.owner(folder, area)
+    if owner and not store.same(owner, entry.get("who", "")) and (args.said or before.get("by") == "user"):
+        entry["waits_for"] = owner
+    if args.commands and not args.never:
+        sys.exit("Not saved. --commands goes with --never.")
+    for key in ("said", "why", "never", "allowed", "commands", "replaces", "expect", "check_on", "direction", "look", "rejected"):
+        if getattr(args, key, None):
+            entry[key] = getattr(args, key)
+    store.append(folder, "decisions.jsonl", entry)
+    if owner and "waits_for" in entry:
+        print(f"Saved as a suggestion, not a decision: {entry['id']} {args.text}\n"
+              f"{owner} owns {'the area ' + area if area else 'this project'} and has to agree first. "
+              + (f"Until then this still stands: {before['text']}\n" if before else "Do not build on it yet.\n")
+              + f"Tell the user it is waiting for {owner}."
+              + ("" if entry.get("who") else " This computer has no git name, so prodesign cannot tell who is asking."))
+    else:
+        print("Saved " + line(entry) + (". Only for this person, in every project" if args.personal else ""))
+
+
+def add(folder, entry):
+    entry = {"id": store.new_id(folder, entry["text"]), "at": store.now(), **entry}
+    if store.person(folder):
+        entry["who"] = store.person(folder)
+    store.append(folder, "decisions.jsonl", entry)
+    return entry
+
+
+def attempt(args):
+    import evidence
+    folder = store.create(os.getcwd())
+    problem, entry, note = evidence.new_try(folder, args.text, args.was, args.expect, args.where, args.check_on)
+    if problem:
+        sys.exit(problem)
+    print("Saved " + line(add(folder, entry)) + f"\nA session on or after {args.check_on} will bring it up. Tell the user the date and what you expect."
+          + (f"\n{note}" if note else ""))
+
+
+def result(args):
+    import evidence
+    folder = store.find(os.getcwd())
+    problem, entry = evidence.outcome(folder, args.id, args.found, args.then, args.check_on)
+    if problem:
+        sys.exit(problem)
+    print("Saved " + line(add(folder, entry)))
+    if args.then == "undo":
+        print("Put it back as it was now, and tell the user.")
+    if args.then == "keep":
+        print("Say also what else changed in that time. It may have helped, or done all of it.")
+
+
+def answer(args):
+    folder = store.find(os.getcwd())
+    entry = next((e for e in store.waiting(folder) if e["id"] == args.id), None) if folder else None
+    if not entry:
+        sys.exit(f"There is no suggestion {args.id} waiting.")
+    me, owner = store.person(folder), store.owner(folder, entry.get("area"))
+    if not store.same(me, owner):
+        sys.exit(f"Not {args.command}ed. Only {owner} can answer this.")
+    need_words(folder, args.said, args.command + "ed")
+    store.append(folder, "decisions.jsonl", {"answers": args.id, "accepted": args.command == "accept", "who": me,
+                                             "at": store.now(), "said": args.said})
+    print(f"{args.command.capitalize()}{'ed' if args.command == 'accept' else 'd'}: {entry['text']}")
+
+
+def parts(args):
+    import parts as inventory
+    print(inventory.report(os.getcwd(), args.about or "", args.inside or ""))
+
+
+def options(args):
+    import direction
+    text, worked = direction.options(args.first, args.second, args.usual, args.because, args.screen, args.wide, args.look)
+    print(text)
+    sys.exit(0 if worked else 1)
+
+
+def chose(args):
+    import direction
+    problem, extra, text, then = direction.chosen(args.letter, args.screen, args.said, args.look)
+    if problem:
+        sys.exit(problem)
+    if text:
+        folder = store.create(os.getcwd())
+        before = next((e["id"] for e in store.decisions(folder) if e.get("look" if args.look else "direction") == args.screen), None)
+        area = "look" if "look" in store.owners(folder)["areas"] else None
+        decide(argparse.Namespace(text=text, said=args.said, guess=False, why=None, never=None, allowed=None, commands=False, personal=False,
+                                  replaces=before, expect=None, check_on=None, area=area, **extra))
+    print(then)
+
+
+def shape(args):
+    import shape as shaping
+    text, worked = shaping.report(os.getcwd())
+    print(text)
+    sys.exit(0 if worked else 1)
+
+
+def see(args):
+    import see as seeing
+    text, worked = seeing.see(args.page, args.name or "", args.seen, args.preview)
+    print(text)
+    sys.exit(0 if worked else 2)
+
+
+def feel(args):
+    import feel as feeling
+    text, worked = feeling.feel(args.page, args.seen)
+    print(text)
+    sys.exit(0 if worked else 2)
+
+
+def stress(args):
+    import states
+    text, worked = states.stress(args.page)
+    print(text)
+    sys.exit(0 if worked else 2)
+
+
+def fixed_size(value):
+    match = re.fullmatch(r"([1-9][0-9]{0,4})[xX×]([1-9][0-9]{0,4})", value)
+    if not match:
+        raise argparse.ArgumentTypeError("Use WIDTHxHEIGHT in pixels, for example 1080x1920.")
+    width, height = map(int, match.groups())
+    if max(width, height) > 12000 or width * height > 32_000_000:
+        raise argparse.ArgumentTypeError("Use at most 12000 pixels per side and 32 million pixels in total.")
+    return width, height
+
+
+def look(args):
+    import look as looking
+    text, worked = looking.look(args.what, args.name or "", args.said or "", size=args.size)
+    print(text)
+    sys.exit(0 if worked else 2)
+
+
+def check(args):
+    import faults
+    text, code = faults.report(args.page, size=args.size)
+    print(text)
+    sys.exit(code if code == 2 else 0)
+
+
+def owners(args):
+    folder = store.create(os.getcwd())
+    store.protect(folder)
+    found = store.owners(folder)
+    if args.area:
+        area, me = args.area.lower(), store.person(folder)
+        if not args.name:
+            sys.exit("Give the name of the new owner, as git shows it.")
+        if found["lead"] and not any(store.same(me, n) for n in (found["lead"], found["areas"].get(area, found["lead"]))):
+            sys.exit(f"Not changed. Only {found['lead']} or the current owner of {area} can do this.")
+        need_words(folder, args.said, "changed")
+        if area == "lead":
+            found["lead"] = args.name
+        else:
+            found["areas"][area] = args.name
+        store.save_owners(folder, found)
+    print(f"Lead, and owner of everything not listed: {found['lead'] or 'nobody yet'}")
+    for area, name in sorted(found["areas"].items()):
+        print(f"{area}: {name}")
+
+
+def show(args):
+    folder = store.find(os.getcwd())
+    entries = store.decisions(folder, everything=args.all) if folder else []
+    entries += [{**e, "text": e["text"] + "  (personal, every project)"} for e in store.decisions(store.personal(), args.all)]
+    if args.about:
+        wanted = set(store.plain(args.about).split())
+        entries = [e for e in entries if wanted & set(store.plain(" ".join(map(str, e.values()))).split())]
+    print("\n".join(line(e) for e in entries) or "No decisions found.")
+
+
+def why(args):
+    folder = store.find(os.getcwd())
+    entries = {e["id"]: e for place in (folder, store.personal()) if place for e in store.decisions(place, everything=True)}
+    if args.id not in entries:
+        sys.exit(f"There is no decision {args.id}.")
+    current = entries[args.id]
+    while current:
+        print(line(current))
+        for key in ("at", "said", "why", "never", "allowed", "rejected", "was", "expect", "found", "where", "check_on", "waits_for"):
+            if current.get(key):
+                print(f"      {key.replace('_', ' ')}: {current[key]}")
+        current = entries.pop(current.get("replaces"), None)
+        if current:
+            print("    replaced:")
+
+
+def log(args):
+    folder = store.create(os.getcwd())
+    if args.setting == "share":
+        if args.said:
+            if not store.was_said(folder, args.said):
+                sys.exit("Not shared. Those words are not in the user's messages.")
+        elif not sys.stdin.isatty():
+            sys.exit("Not shared. Only the user can decide this. Quote them with --said.")
+        elif input(f"Share {len(store.read(folder, 'log.jsonl'))} saved messages through git? [y/N] ").lower() != "y":
+            sys.exit("Not shared.")
+        store.share_log(folder, True)
+    elif args.setting == "private":
+        store.share_log(folder, False)
+        tracked = subprocess.run(["git", "ls-files", "--error-unmatch", "log.jsonl"], cwd=folder, capture_output=True)
+        if tracked.returncode == 0:
+            print("Git already has this log. To stop including it, run:\n"
+                  f"  git rm --cached \"{os.path.join(folder, 'log.jsonl')}\"\n"
+                  "Earlier commits still contain it.")
+    count = len(store.read(folder, "log.jsonl"))
+    state = "shared: git will include it" if store.log_is_shared(folder) else "private: git leaves it out"
+    print(f"The log has {count} messages and is {state}.")
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="prodesign", description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    search = commands.add_parser("find", help="find up to five cards and skill references by task or topic")
+    search.add_argument("query", nargs="+")
+    search.set_defaults(run=find_guidance)
+
+    read = commands.add_parser("show", help="read one card or skill reference")
+    read.add_argument("id", help="card ID or skill/file from find")
+    read.set_defaults(run=show_guidance)
+
+    # A lookup needs neither the page checkers nor the other command parsers.
+    if sys.argv[1:2] in (["find"], ["show"]):
+        args = parser.parse_args()
+        return args.run(args)
+
+    import areas
+    import evidence
+
+    one = commands.add_parser("decide", help="save a decision")
+    one.add_argument("text", help="the decision, in one plain sentence")
+    source = one.add_mutually_exclusive_group(required=True)
+    source.add_argument("--said", help="the user's exact words")
+    source.add_argument("--guess", action="store_true", help="you assumed it, the user did not say it")
+    one.add_argument("--why", help="the reason")
+    one.add_argument("--never", help="a pattern that must not be added to the project's files")
+    one.add_argument("--commands", action="store_true", help="with --never: the pattern is for commands, not for files")
+    one.add_argument("--personal", action="store_true", help="only for this person, in every project, never shared")
+    one.add_argument("--allowed", help="with --never: an example that must stay allowed, to test the pattern")
+    one.add_argument("--area", help="what part of the product it is about, so its owner can decide")
+    one.add_argument("--replaces", help="id of the decision this one replaces")
+    one.add_argument("--expect", help="what should happen if it is right")
+    one.add_argument("--check-on", dest="check_on", help="date to look again, YYYY-MM-DD")
+    one.set_defaults(run=decide)
+
+    new = commands.add_parser("try", help="save a change that should bring a result, and when to look whether it did")
+    new.add_argument("text", help="what was changed, in one plain sentence")
+    new.add_argument("--was", help="the number or fact today, before the change")
+    new.add_argument("--expect", help="what it should become")
+    new.add_argument("--where", help="where to look, or whom to ask")
+    new.add_argument("--check-on", dest="check_on", help="date to look, YYYY-MM-DD")
+    new.set_defaults(run=attempt)
+
+    end = commands.add_parser("result", help="save how a change that was being tried turned out")
+    end.add_argument("id")
+    end.add_argument("--found", required=True, help="the number or fact now")
+    end.add_argument("--then", required=True, choices=list(evidence.WAYS_ON), help="; ".join(f"{k}: {v}" for k, v in evidence.WAYS_ON.items()))
+    end.add_argument("--check-on", dest="check_on", help="with wait: the next date to look")
+    end.set_defaults(run=result)
+
+    many = commands.add_parser("decisions", help="list current decisions")
+    many.add_argument("about", nargs="?", help="only those that mention these words")
+    many.add_argument("--all", action="store_true", help="include replaced ones")
+    many.set_defaults(run=show)
+
+    reason = commands.add_parser("why", help="one decision, its reason and what it replaced")
+    reason.add_argument("id")
+    reason.set_defaults(run=why)
+
+    for name, text in (("accept", "agree to a suggestion in your area"), ("decline", "turn a suggestion down")):
+        reply = commands.add_parser(name, help=text)
+        reply.add_argument("id")
+        reply.add_argument("--said", required=True, help="the owner's exact words")
+        reply.set_defaults(run=answer)
+
+    have = commands.add_parser("parts", help="components and shared values this project already has")
+    have.add_argument("about", nargs="?", help='what you need, such as "button"')
+    have.add_argument("--in", dest="inside", help="only this folder")
+    have.set_defaults(run=parts)
+
+    form = commands.add_parser("shape", help="who uses it, how they get in, what things are called: check it, or see it again")
+    form.set_defaults(run=shape)
+
+    two = commands.add_parser("options", help="check that two sketches are truly different arrangements, and make one picture to choose from")
+    two.add_argument("first")
+    two.add_argument("second")
+    two.add_argument("--usual", required=True, help="the page you would make without thinking")
+    two.add_argument("--because", action="append", default=[], help="why it could be right, once for each sketch, in the same order")
+    two.add_argument("--for", dest="screen", required=True, help="the name of the screen")
+    two.add_argument("--wide", action="store_true", help="for a tool used on a computer")
+    two.add_argument("--look", action="store_true", help="two looks for the chosen arrangement, in colour")
+    two.set_defaults(run=options)
+
+    pick = commands.add_parser("chose", help="save which arrangement the user chose")
+    pick.add_argument("letter", choices=["A", "B", "neither"])
+    pick.add_argument("--for", dest="screen", required=True)
+    pick.add_argument("--said", required=True, help="the user's exact words")
+    pick.add_argument("--look", action="store_true", help="the choice was between two looks")
+    pick.set_defaults(run=chose)
+
+    view = commands.add_parser("look", help="pictures of the real screen, with before and after, to judge and improve it")
+    view.add_argument("what", help="an address, an HTML file, a picture, or: iphone, android")
+    view.add_argument("--as", dest="name", help="a name for the screen, so that the next look is compared with this one")
+    view.add_argument("--said", help="for a real phone: the user's exact words allowing a picture now")
+    view.add_argument("--size", type=fixed_size, metavar="WIDTHxHEIGHT", help="one fixed HTML or SVG canvas in pixels, e.g. 1080x1920")
+    view.set_defaults(run=look)
+
+    whole = commands.add_parser("see", help="inspect a web page or preview a local app screen")
+    whole.add_argument("page", help="a local address, HTML file, or trusted app screen file "
+                       "(a framework preview runs project code on this computer)")
+    whole.add_argument("--preview", action="store_true", help="skip device discovery and use the framework preview")
+    whole.add_argument("--as", dest="name", help="a name for the screen")
+    whole.add_argument("--seen", default="daily", choices=["often", "daily", "rarely"], help="how often one person uses it")
+    whole.set_defaults(run=see)
+
+    hand = commands.add_parser("feel", help="press the controls of a page on this computer and measure how it answers")
+    hand.add_argument("page", help="an address on this computer, or an HTML file")
+    hand.add_argument("--seen", required=True, choices=["often", "daily", "rarely"], help="how often one person sees these movements")
+    hand.set_defaults(run=feel)
+
+    bad = commands.add_parser("stress", help="see a page waiting, failing, empty, and with too much in it")
+    bad.add_argument("page", help="an address, or an HTML file")
+    bad.set_defaults(run=stress)
+
+    measure = commands.add_parser("check", help="open a page and measure faults that can be proven")
+    measure.add_argument("page", help="a local address, HTML or SVG file")
+    measure.add_argument("--size", type=fixed_size, metavar="WIDTHxHEIGHT", help="one fixed canvas in pixels, e.g. 1080x1920")
+    measure.set_defaults(run=check)
+
+    many = commands.add_parser("settings", help="how strict each check is and which devices to use")
+    many.add_argument("name", nargs="?")
+    many.add_argument("value", nargs="?")
+    many.add_argument("--project", action="store_true", help="for everyone on this project. Without it, only for this person")
+    many.add_argument("--said", help="the user's exact words")
+    many.set_defaults(run=settings)
+
+    who = commands.add_parser("owners", help="show or change who has the last word in each area")
+    who.add_argument("area", nargs="?", help='an area such as checkout, or "lead"')
+    who.add_argument("name", nargs="?")
+    who.add_argument("--said", help="the user's exact words")
+    who.set_defaults(run=owners)
+
+    words = commands.add_parser("log", help="keep the log of the user's messages private, or share it through git")
+    words.add_argument("setting", nargs="?", choices=["private", "share"])
+    words.add_argument("--said", help="with share: the user's exact words asking for it")
+    words.set_defaults(run=log)
+
+    areas.add(commands)
+    import audit
+    audit.add(commands)
+    import flows
+    flows.add(commands)
+
+    args = parser.parse_args()
+    args.run(args)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" font-family="Helvetica, Arial, sans-serif">
+<title>From a fact to a form</title>
+<desc>Top: a river seen in section with a ferry on an overhead cable, then the letter H read as two banks and a crossing, then the finished mark. Bottom: the dropped version, a round badge with a ferry, waves and railings, shown large and at 64, 32 and 16 pixels, where most of it is gone.</desc>
+<rect width="1200" height="830" fill="#FFFFFF"/>
+<text x="40" y="48" font-size="24" fill="#1F1F1F" font-weight="700">The fact</text>
+<text x="480" y="48" font-size="24" fill="#1F1F1F" font-weight="700">The idea</text>
+<text x="800" y="48" font-size="24" fill="#1F1F1F" font-weight="700">The form</text>
+<path d="M40 150H120L160 350H40ZM440 150H360L320 350H440Z" fill="#D9D9D9"/>
+<path d="M146.4 282H333.6L320 350H160Z" fill="#EFEFEF"/><path d="M146.4 282H333.6" stroke="#1F1F1F" stroke-width="2"/>
+<path d="M100 150V118M380 150V118M100 122H380" stroke="#1F1F1F" stroke-width="3" fill="none"/>
+<path d="M196 252H284L276 292Q274 298 266 298H214Q206 298 204 292Z" fill="#1F1F1F"/><path d="M212 252V230H268V252M240 230V122" stroke="#1F1F1F" stroke-width="3" fill="none"/>
+<text x="40" y="392" font-size="21" fill="#1F1F1F">A small ferry is held by a cable</text>
+<text x="40" y="420" font-size="21" fill="#1F1F1F">between two steep banks.</text>
+<text x="40" y="448" font-size="21" fill="#1F1F1F">It never turns round.</text>
+<path d="M500 150H536V350H500ZM664 150H700V350H664ZM536 232H664V268H536Z" fill="none" stroke="#1F1F1F" stroke-width="3"/>
+<text x="480" y="392" font-size="21" fill="#1F1F1F">The name starts with H.</text>
+<text x="480" y="420" font-size="21" fill="#1F1F1F">An H is two banks</text>
+<text x="480" y="448" font-size="21" fill="#1F1F1F">with something between.</text>
+<path transform="translate(790,117) scale(1.11)" fill="#111111" d="M10 30H46L82 210H10Z M230 30H194L158 210H230Z M69.6 92H170.4L163.2 128Q160.8 140 148.8 140H91.2Q79.2 140 76.8 128Z"/>
+<text x="800" y="392" font-size="21" fill="#1F1F1F">The bar is the hull. The banks</text>
+<text x="800" y="420" font-size="21" fill="#1F1F1F">lean, and the water between</text>
+<text x="800" y="448" font-size="21" fill="#1F1F1F">is the same width all along.</text>
+<path d="M40 484H1160" stroke="#9A9A9A" stroke-width="1"/>
+<text x="40" y="530" font-size="24" fill="#1F1F1F" font-weight="700">Dropped</text>
+<g transform="translate(24,548) scale(1.05)"><circle cx="120" cy="120" r="102" fill="none" stroke="#111" stroke-width="5"/>
+<circle cx="120" cy="120" r="93" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M37 84H203" stroke="#111" stroke-width="2"/>
+<path d="M52 122H188L174 148H66Z"/>
+<path d="M92 118V94H148V118Z"/><path d="M86 88H154V93H86Z"/>
+<path d="M99 100H111V111H99ZM114 100H126V111H114ZM129 100H141V111H129Z" fill="#fff"/>
+<path d="M62 104V118M70 104V118M78 104V118M58 104H86M162 104V118M170 104V118M178 104V118M154 104H182" stroke="#111" stroke-width="2" fill="none"/>
+<path d="M41 158q10 -9 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0M52 169q8.500 -8 17 0t17 0t17 0t17 0t17 0t17 0t17 0t17 0M68 180q6.500 -7 13 0t13 0t13 0t13 0t13 0t13 0t13 0t13 0" fill="none" stroke="#111" stroke-width="3"/></g>
+<g transform="translate(320,636) scale(.26667)"><circle cx="120" cy="120" r="102" fill="none" stroke="#111" stroke-width="5"/>
+<circle cx="120" cy="120" r="93" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M37 84H203" stroke="#111" stroke-width="2"/>
+<path d="M52 122H188L174 148H66Z"/>
+<path d="M92 118V94H148V118Z"/><path d="M86 88H154V93H86Z"/>
+<path d="M99 100H111V111H99ZM114 100H126V111H114ZM129 100H141V111H129Z" fill="#fff"/>
+<path d="M62 104V118M70 104V118M78 104V118M58 104H86M162 104V118M170 104V118M178 104V118M154 104H182" stroke="#111" stroke-width="2" fill="none"/>
+<path d="M41 158q10 -9 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0M52 169q8.500 -8 17 0t17 0t17 0t17 0t17 0t17 0t17 0t17 0M68 180q6.500 -7 13 0t13 0t13 0t13 0t13 0t13 0t13 0t13 0" fill="none" stroke="#111" stroke-width="3"/></g><g transform="translate(420,652) scale(.13333)"><circle cx="120" cy="120" r="102" fill="none" stroke="#111" stroke-width="5"/>
+<circle cx="120" cy="120" r="93" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M37 84H203" stroke="#111" stroke-width="2"/>
+<path d="M52 122H188L174 148H66Z"/>
+<path d="M92 118V94H148V118Z"/><path d="M86 88H154V93H86Z"/>
+<path d="M99 100H111V111H99ZM114 100H126V111H114ZM129 100H141V111H129Z" fill="#fff"/>
+<path d="M62 104V118M70 104V118M78 104V118M58 104H86M162 104V118M170 104V118M178 104V118M154 104H182" stroke="#111" stroke-width="2" fill="none"/>
+<path d="M41 158q10 -9 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0M52 169q8.500 -8 17 0t17 0t17 0t17 0t17 0t17 0t17 0t17 0M68 180q6.500 -7 13 0t13 0t13 0t13 0t13 0t13 0t13 0t13 0" fill="none" stroke="#111" stroke-width="3"/></g><g transform="translate(490,660) scale(.06667)"><circle cx="120" cy="120" r="102" fill="none" stroke="#111" stroke-width="5"/>
+<circle cx="120" cy="120" r="93" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M37 84H203" stroke="#111" stroke-width="2"/>
+<path d="M52 122H188L174 148H66Z"/>
+<path d="M92 118V94H148V118Z"/><path d="M86 88H154V93H86Z"/>
+<path d="M99 100H111V111H99ZM114 100H126V111H114ZM129 100H141V111H129Z" fill="#fff"/>
+<path d="M62 104V118M70 104V118M78 104V118M58 104H86M162 104V118M170 104V118M178 104V118M154 104H182" stroke="#111" stroke-width="2" fill="none"/>
+<path d="M41 158q10 -9 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0M52 169q8.500 -8 17 0t17 0t17 0t17 0t17 0t17 0t17 0t17 0M68 180q6.500 -7 13 0t13 0t13 0t13 0t13 0t13 0t13 0t13 0" fill="none" stroke="#111" stroke-width="3"/></g>
+<text x="352" y="728" font-size="18" fill="#1F1F1F" text-anchor="middle">64</text>
+<text x="436" y="728" font-size="18" fill="#1F1F1F" text-anchor="middle">32</text>
+<text x="498" y="728" font-size="18" fill="#1F1F1F" text-anchor="middle">16 px</text>
+<text x="580" y="600" font-size="21" fill="#1F1F1F">It shows a ferry, any ferry. Nothing in it says</text>
+<text x="580" y="628" font-size="21" fill="#1F1F1F">cable, steep banks or Haddle.</text>
+<text x="580" y="656" font-size="21" fill="#1F1F1F"></text>
+<text x="580" y="684" font-size="21" fill="#1F1F1F">At 16 pixels 9 of its 17 parts are gone</text>
+<text x="580" y="712" font-size="21" fill="#1F1F1F">and 3 gaps are filled in (prodesign proof).</text>
+</svg>

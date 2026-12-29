@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 502" font-family="sans-serif" fill="#152d36">
+  <title>Three rectangles in a label file</title>
+  <desc>A picture fills 84 by 44 millimetres. A solid line shows where the label is cut to 80 by 40. The name and size stay within a dashed safe area of 72 by 32.</desc>
+  <rect width="1080" height="502" fill="white"/>
+  <text x="40" y="47" font-size="25" font-weight="bold">A label that finishes at 80 × 40 mm</text>
+  <rect x="40" y="86" width="672" height="352" fill="#e3eee7"/>
+  <path d="M40 342L120 274 172 308 265 202 416 356 490 310 541 336 631 229 712 274V438H40Z" fill="#a6c6b6"/>
+  <path d="M40 394L168 327 208 363 300 291 396 380 474 339 576 396 712 312V438H40Z" fill="#567d72"/>
+  <text x="111" y="194" font-size="45" font-weight="bold">Tent patch</text>
+  <text x="110" y="242" font-size="25">Size M</text>
+  <rect x="56" y="102" width="640" height="320" stroke="#152d36" fill="none" stroke-width="3"/>
+  <rect x="88" y="134" width="576" height="256" stroke="#7d2d17" stroke-width="3" stroke-dasharray="10 6" fill="none"/>
+  <g stroke="#152d36" stroke-width="2" fill="none">
+    <path d="M712 104H760"/>
+    <path d="M696 223H760"/>
+    <path d="M664 345H760"/>
+  </g>
+  <circle cx="712" cy="104" r="5"/>
+  <circle cx="696" cy="223" r="5"/>
+  <circle cx="664" cy="345" r="5" fill="#7d2d17"/>
+  <g font-size="21">
+    <text x="778" y="111" font-weight="bold">Art with bleed</text>
+    <text x="778" y="143">84 × 44 mm</text>
+    <text x="778" y="173">2 mm outside each cut</text>
+    <text x="778" y="230" font-weight="bold">Cut line</text>
+    <text x="778" y="262">80 × 40 mm</text>
+    <text x="778" y="352" fill="#7d2d17" font-weight="bold">Safe area</text>
+    <text x="778" y="384">72 × 32 mm</text>
+    <text x="778" y="414">4 mm inside each cut</text>
+  </g>
+  <text x="40" y="475" font-size="19">Example job only. The solid and dashed guides stay off the printed label.</text>
+</svg>

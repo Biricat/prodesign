@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" font-family="sans-serif" fill="#182832">
+<title>Reserve space for the fixed bar</title>
+<desc>Two views of a seed catalogue. A 64 pixel bar completely covers a link between 24 and 56 pixels. The second view scrolls the same link below the bar with 8 pixels to spare.</desc>
+<rect width="820" height="310" fill="white"/>
+<g font-size="22" font-weight="bold">
+<text x="26" y="34">Where focus is hidden</text>
+<text x="430" y="34">Where focus can be seen</text>
+</g>
+<g transform="translate(26,58)">
+<rect width="360" height="174" fill="#f3f6f7"/>
+<rect width="360" height="64" fill="#223c49"/>
+<text x="16" y="26" fill="white" font-size="18">Seeds</text>
+<rect x="116" y="24" width="210" height="32" fill="none" stroke="white" stroke-dasharray="6 4" stroke-width="2"/>
+<text x="132" y="46" fill="white" font-size="16">Hidden link position</text>
+<text x="132" y="96" font-size="18">Peas</text>
+<path d="M18 113H342" stroke="#afbbbe"/>
+<text x="132" y="144" font-size="18">Radishes</text>
+<text y="208" font-size="18">The link sits inside the first 64px.</text>
+</g>
+<g transform="translate(430,58)">
+<rect width="360" height="174" fill="#f3f6f7"/>
+<rect width="360" height="64" fill="#223c49"/>
+<text x="16" y="26" fill="white" font-size="18">Seeds</text>
+<rect x="116" y="72" width="210" height="32" fill="white" stroke="#006954" stroke-width="3"/>
+<text x="132" y="95" font-size="18" text-decoration="underline">Broad beans</text>
+<path d="M84 64h16m-8 0v8m-8 0h16" stroke="#006954" stroke-width="2"/>
+<text x="16" y="81" font-size="17">8px</text>
+<path d="M18 113H342" stroke="#afbbbe"/>
+<text x="132" y="144" font-size="18">Peas</text>
+<text y="208" font-size="18">64px bar + 8px gap = 72px</text>
+</g>
+<text x="26" y="295" font-size="16">The dashed line shows the covered area. A reader would see only the bar there.</text>
+</svg>

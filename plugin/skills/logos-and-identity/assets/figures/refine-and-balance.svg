@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="Helvetica, Arial, sans-serif">
+<title>Refining one drawing, and shapes that look equal</title>
+<desc>Top: three steps of one mark. Straight posts with wedge shaped gaps, then leaning banks with a gap of 5 units, then a gap of 11 units, a raised hull and rounded lower corners. Bottom: a square, a circle and a triangle of the same height look unequal. With the circle past each line by 3 percent and the point past the top line by 5 percent they look closer.</desc>
+<rect width="1200" height="900" fill="#FFFFFF"/>
+<text x="40" y="48" font-size="24" fill="#1F1F1F" font-weight="700">1. First drawing</text>
+<text x="430" y="48" font-size="24" fill="#1F1F1F" font-weight="700">2. The parts belong together</text>
+<text x="820" y="48" font-size="24" fill="#1F1F1F" font-weight="700">3. It holds at 32 pixels</text>
+<path transform="translate(40,60) scale(1)" fill="#111111" d="M10 30H52V210H10ZM230 30H188V210H230ZM64 96H176L163 132C160 141 154 144 145 144H95C86 144 80 141 77 132Z"/>
+<path transform="translate(430,60) scale(1)" fill="#111111" d="M10 30H46L82 210H10Z M230 30H194L158 210H230Z M64.3 96H175.7L166.1 144H73.9Z"/>
+<path transform="translate(820,60) scale(1)" fill="#111111" d="M10 30H46L82 210H10Z M230 30H194L158 210H230Z M69.6 92H170.4L163.2 128Q160.8 140 148.8 140H91.2Q79.2 140 76.8 128Z"/>
+<text x="40" y="316" font-size="20" fill="#1F1F1F">Three things side by side.</text>
+<text x="40" y="344" font-size="20" fill="#1F1F1F">The gaps are wedges.</text>
+<text x="430" y="316" font-size="20" fill="#1F1F1F">Banks lean, the hull runs parallel.</text>
+<text x="430" y="344" font-size="20" fill="#1F1F1F">The gap is 5 of 220 wide.</text>
+<text x="820" y="316" font-size="20" fill="#1F1F1F">Gap 11. Hull 4 higher than the</text>
+<text x="820" y="344" font-size="20" fill="#1F1F1F">middle. Lower corners rounded.</text>
+<path d="M40 392H1160" stroke="#9A9A9A" stroke-width="1"/>
+<text x="40" y="440" font-size="24" fill="#1F1F1F" font-weight="700">Same height, measured</text>
+<text x="640" y="440" font-size="24" fill="#1F1F1F" font-weight="700">Same height, by eye</text>
+<path d="M40 500H578M40 660H578M640 500H1178M640 660H1178" stroke="#B5402B" stroke-width="1.5"/>
+<g fill="#111111"><path d="M50 500H210V660H50Z"/><circle cx="300" cy="580" r="80"/><path d="M482.4 500L574.8 660H390Z" transform="translate(-6)"/></g>
+<g fill="#111111"><path d="M650 500H810V660H650Z"/><circle cx="900" cy="580" r="84.8"/><path d="M1082.4 492L1179.4 660H985.4Z" transform="translate(-6)"/></g>
+<text x="40" y="724" font-size="20" fill="#1F1F1F">The circle and the point look too small.</text>
+<text x="40" y="752" font-size="20" fill="#1F1F1F">Their ends touch the line in one spot only.</text>
+<text x="640" y="724" font-size="20" fill="#1F1F1F">The circle passes both lines by 3%.</text>
+<text x="640" y="752" font-size="20" fill="#1F1F1F">The point passes the top line by 5%.</text>
+<text x="640" y="780" font-size="20" fill="#1F1F1F">These are places to start. Then look.</text>
+</svg>

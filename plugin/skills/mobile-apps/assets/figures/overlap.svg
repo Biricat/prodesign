@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 354" font-family="sans-serif" fill="#202930">
+<title>Two 48 dp targets need separate space</title>
+<desc>Each icon spans 20 dp. Centres 36 dp apart produce a 12 dp overlap. Moving the centres to 56 dp apart leaves an 8 dp clear gap.</desc>
+<rect width="860" height="354" fill="white"/>
+<g text-anchor="middle" font-size="22" font-weight="bold">
+<text x="215" y="40">12 dp overlap</text>
+<text x="645" y="40">8 dp gap</text>
+</g>
+<g stroke="#55626b" stroke-width="1.5" fill="#eaf0f4">
+<rect x="89" y="78" width="144" height="144"/>
+<rect x="197" y="78" width="144" height="144"/>
+<rect x="489" y="78" width="144" height="144"/>
+<rect x="657" y="78" width="144" height="144"/>
+<rect x="197" y="78" width="36" height="144" fill="#f3bba6"/>
+</g>
+<g stroke-width="2" stroke="#8f391a">
+<path d="M197 110l32 -32m-32 64l36 -36m-36 68l36 -36m-36 68l36 -36m-24 52l24 -24"/>
+</g>
+<g fill="#202930">
+<path d="M131 120h9v60h-9z M191 120v60l-48 -30z M299 120h-9v60h9z M239 120v60l48 -30z"/>
+<path d="M531 120h9v60h-9z M591 120v60l-48 -30z M759 120h-9v60h9z M699 120v60l48 -30z"/>
+</g>
+<path d="M161 233v20m0 -10h108m0 -10v20M561 233v20m0 -10h168m0 -10v20" fill="none" stroke="#202930" stroke-width="2"/>
+<g font-size="19" text-anchor="middle">
+<text x="215" y="279">Centres 36 dp apart</text>
+<text x="645" y="279">Centres 56 dp apart</text>
+<text x="430" y="331">Both versions use a 20 dp icon inside a 48 dp square.</text>
+</g>
+</svg>

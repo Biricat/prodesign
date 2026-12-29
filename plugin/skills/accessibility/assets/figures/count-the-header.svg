@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 362" font-family="sans-serif" fill="#192e38">
+<title>Table positions include the header</title>
+<desc>One header and 860 records make 861 rows. Part numbers 81 through 90 occupy rows 82 through 91 even if the 80 previous records are absent from the page.</desc>
+<rect width="780" height="362" fill="white"/>
+<text x="28" y="38" font-size="23" font-weight="bold">One header + 860 parts = 861 rows</text>
+<g font-size="17">
+<text x="42" y="79">Contents</text><text x="284" y="79">Row index</text><text x="515" y="79">On this page?</text>
+<rect x="28" y="92" width="720" height="44" fill="#223c49"/>
+<g fill="white"><text x="42" y="120">Header</text><text x="284" y="120">1</text><text x="515" y="120">Yes</text></g>
+<text x="42" y="168">Parts 1 to 80</text><text x="284" y="168">2 to 81</text><text x="515" y="168">No</text>
+<rect x="28" y="185" width="720" height="86" fill="#d5efe6"/>
+<text x="42" y="214">Part 81</text><text x="284" y="214" font-weight="bold">82</text><text x="515" y="214">First part shown</text>
+<path d="M42 227H734" stroke="#35755e" stroke-dasharray="3 5"/>
+<text x="42" y="256">Part 90</text><text x="284" y="256" font-weight="bold">91</text><text x="515" y="256">Last part shown</text>
+<text x="42" y="299">Parts 91 to 860</text><text x="284" y="299">92 to 861</text><text x="515" y="299">No</text>
+<path d="M28 315H748" stroke="#77878d"/>
+<text x="28" y="345">Include the header at row 1 even when only ten parts are drawn.</text>
+</g>
+</svg>

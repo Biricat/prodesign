@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 352" font-family="sans-serif" fill="#192F3E">
+<title>Two ways to travel 32 pixels in 160 milliseconds</title>
+<desc>Enlarged tracks show positions every 40 milliseconds. At constant speed the gaps are 8 pixels each. A slowing mark covers 14, 10, 6 and 2 pixels. Both land at 32.</desc>
+<rect width="920" height="352" fill="white"/>
+<text x="44" y="42" font-size="25" font-weight="bold">One mark every 40 ms</text>
+<path d="M76 117 H844 M76 251 H844" stroke="#A8B4BB" stroke-width="3"/>
+<text x="44" y="84" font-size="20">Even speed</text>
+<text x="44" y="218" font-size="20">Slowing down</text>
+<g stroke="white" stroke-width="3" fill="#214E6D">
+<circle cx="76" cy="117" r="13"/><circle cx="268" cy="117" r="13"/><circle cx="460" cy="117" r="13"/><circle cx="652" cy="117" r="13"/><circle cx="844" cy="117" r="13"/>
+</g>
+<g stroke="white" stroke-width="3" fill="#A8421C">
+<circle cx="76" cy="251" r="13"/><circle cx="412" cy="251" r="13"/><circle cx="652" cy="251" r="13"/><circle cx="796" cy="251" r="13"/><circle cx="844" cy="251" r="13"/>
+</g>
+<g text-anchor="middle" font-size="19">
+<text x="76" y="157">0</text><text x="268" y="157">8</text><text x="460" y="157">16</text><text x="652" y="157">24</text><text x="844" y="157">32</text>
+<text x="76" y="291">0</text><text x="412" y="291">14</text><text x="652" y="291">24</text><text x="796" y="291">30</text><text x="844" y="291">32</text>
+<text x="460" y="332">Distance from the start in pixels, enlarged</text>
+</g>
+</svg>

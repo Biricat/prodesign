@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" font-family="sans-serif" fill="#182F3C">
+  <title>Pair two mugs with their labels</title>
+  <desc>The mug with a loop of wire through two holes is on mount 7. A second mug with a thumb mark is on mount 8. The label strip below the case repeats each identifier with the mug's date and a detail.</desc>
+  <rect width="960" height="430" fill="white"/>
+  <defs>
+    <g id="mug" fill="#FFF" stroke="#243F4B" stroke-width="4">
+      <path d="M86 58C149 17 176 71 141 117Q118 146 81 145L81 123Q108 124 126 104C153 69 128 53 84 80Z" fill="#F3EFE9"/>
+      <path d="M-94 37Q-91 117 -74 170Q0 194 74 170Q92 115 94 37Z" fill="#F3EFE9"/>
+      <ellipse cy="37" rx="94" ry="21"/>
+      <path d="M-83 43Q0 10 83 43" fill="none" stroke="#9D9486" stroke-width="2.5"/>
+    </g>
+  </defs>
+  <rect x="35" y="218" width="890" height="53" fill="#E3EAEB"/>
+  <g transform="translate(221 33)">
+    <use href="#mug"/>
+    <path d="M59 53L48 72L54 81L43 103L55 117L25 143L29 156L11 181" fill="none" stroke="#65544A" stroke-width="3"/>
+    <circle cx="33" cy="89" r="5"/><circle cx="65" cy="89" r="5"/>
+    <path d="M33 89Q51 95 65 89" fill="none" stroke="#1F4E5C" stroke-width="4"/>
+  </g>
+  <g transform="translate(662 33)">
+    <use href="#mug"/>
+    <path d="M-16 31Q-19 47 -3 47Q12 45 12 30" fill="#D4CCC2" stroke="#9D9486" stroke-width="2"/>
+  </g>
+  <g text-anchor="middle" font-size="26" font-weight="bold">
+    <text x="221" y="254">7</text><text x="662" y="254">8</text>
+  </g>
+  <path d="M480 294V393" stroke="#B4C2C5" stroke-width="2"/>
+  <g font-size="26" font-weight="bold">
+    <text x="61" y="329">7 · Tea mug, 1912</text>
+    <text x="514" y="329">8 · Tea mug, 1915</text>
+  </g>
+  <g font-size="22">
+    <text x="61" y="369">Wire beside the handle</text>
+    <text x="514" y="369">Thumb mark inside the rim</text>
+  </g>
+</svg>

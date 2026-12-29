@@ -1,0 +1,30 @@
+<svg role="img" aria-labelledby="sales-title" aria-describedby="sales-description" xmlns="http://www.w3.org/2000/svg" width="320" height="352" viewBox="0 0 320 352" font-family="sans-serif" font-size="14" fill="#162f42">
+<title id="sales-title">Canal passed Hill in February</title>
+<desc id="sales-description">From January through March 2026, monthly sales in US dollars at Canal were 800, 1,400 and 1,600. Hill had 1,200, 1,000 and 600. Circles mark Canal, squares mark Hill.</desc>
+<rect width="320" height="352" fill="white"/>
+<text x="12" y="25" font-size="19" font-weight="bold">Canal passed Hill in February</text>
+<text x="12" y="49">Monthly sales in US dollars, 2026</text>
+<path d="M66 78H222 M66 128H222 M66 178H222 M66 228H222" stroke="#b7c8d2" fill="none"/>
+<path d="M66 278H222" stroke="#536a7b"/>
+<g text-anchor="end">
+<text x="56" y="83">$2,000</text>
+<text x="56" y="133">$1,500</text>
+<text x="56" y="183">$1,000</text>
+<text x="56" y="233">$500</text>
+<text x="56" y="283">$0</text>
+</g>
+<g fill="#00655c">
+<path d="M66 198L144 138L222 118" stroke="#00655c" stroke-width="2.5" fill="none"/>
+<circle cx="66" cy="198" r="5"/><circle cx="144" cy="138" r="5"/><circle cx="222" cy="118" r="5"/>
+<text x="235" y="123" font-weight="bold">Canal</text>
+</g>
+<g fill="#803e19">
+<path d="M66 158L144 178L222 218" stroke="#803e19" stroke-width="2.5" stroke-dasharray="7 4" fill="none"/>
+<rect x="61" y="153" width="10" height="10"/><rect x="139" y="173" width="10" height="10"/><rect x="217" y="213" width="10" height="10"/>
+<text x="235" y="223" font-weight="bold">Hill</text>
+</g>
+<g text-anchor="middle">
+<text x="66" y="303">Jan</text><text x="144" y="303">Feb</text><text x="222" y="303">Mar</text>
+</g>
+<text x="12" y="335" fill="#435b69">Source · Sample sales ledger</text>
+</svg>

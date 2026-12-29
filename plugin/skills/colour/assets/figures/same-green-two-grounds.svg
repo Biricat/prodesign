@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Helvetica, Arial, sans-serif">
+<title>The same green on white and on black</title>
+<desc>Both inner squares are #2F8F5B. On white it looks darker, on black lighter.</desc>
+<rect width="820" height="400" fill="#FFFFFF"/>
+<rect x="30" y="70" width="360" height="260" fill="#FFFFFF" stroke="#B8B8B4" stroke-width="2"/><rect x="430" y="70" width="360" height="260" fill="#111111"/><rect x="150" y="140" width="120" height="120" fill="#2F8F5B"/><rect x="550" y="140" width="120" height="120" fill="#2F8F5B"/><text x="30" y="48" font-size="24" fill="#1F1F1F" >The same value, #2F8F5B, twice</text><text x="30" y="366" font-size="21" fill="#1F1F1F" >Looks darker</text><text x="430" y="366" font-size="21" fill="#1F1F1F" >Looks lighter</text>
+</svg>

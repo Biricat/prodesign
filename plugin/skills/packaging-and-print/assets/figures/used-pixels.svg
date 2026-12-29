@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 492" font-family="sans-serif" fill="#182f29">
+  <title>Count only the pixels left after a square crop</title>
+  <desc>A 1600 by 900 image loses 350 pixels from each side. The remaining 900 by 900 crop is 180 pixels per inch when printed five inches square.</desc>
+  <rect width="1060" height="492" fill="white"/>
+  <defs>
+    <g id="sprig">
+      <rect width="512" height="288" fill="#ebedda"/>
+      <path d="M253 288Q271 213 250 71M261 223L192 160M260 201L323 128M260 153L210 101M254 115L301 58" fill="none" stroke="#233f38" stroke-width="6"/>
+      <path d="M201 167Q144 194 134 118Q189 113 201 167M313 139Q299 75 372 76Q366 123 313 139M218 111Q153 113 165 47Q220 58 218 111M286 79Q276 18 332 16Q330 66 286 79M252 90Q207 63 243 16Q274 47 252 90" fill="#3a745b"/>
+      <path d="M108 270Q50 232 12 131M403 287Q419 181 506 114" stroke="#233f38" stroke-width="5" fill="none"/>
+      <path d="M51 205Q22 143 75 106Q101 171 51 205M443 183Q387 132 451 81Q472 138 443 183M424 221Q452 181 508 216Q477 253 424 221" fill="#6a9474"/>
+    </g>
+    <clipPath id="square"><rect x="0" y="0" width="288" height="288"/></clipPath>
+  </defs>
+  <g font-size="24" font-weight="bold">
+    <text x="40" y="52">Source image</text>
+    <text x="696" y="52">Printed square</text>
+  </g>
+  <g transform="translate(40 88)">
+    <use href="#sprig"/>
+    <g fill="white" opacity=".66">
+      <rect width="112" height="288"/>
+      <rect x="400" width="112" height="288"/>
+    </g>
+    <rect x="112" width="288" height="288" fill="none" stroke="#182f29" stroke-width="3"/>
+    <g font-size="19" text-anchor="middle">
+      <text x="56" y="324">350 px</text>
+      <text x="256" y="324" font-weight="bold">900 px kept</text>
+      <text x="456" y="324">350 px</text>
+    </g>
+  </g>
+  <path d="M586 232H657M641 216L657 232 641 248" fill="none" stroke="#182f29" stroke-width="4"/>
+  <g transform="translate(696 88)">
+    <g clip-path="url(#square)"><use href="#sprig" x="-112"/></g>
+    <rect width="288" height="288" fill="none" stroke="#182f29" stroke-width="3"/>
+  </g>
+  <text x="840" y="412" text-anchor="middle" font-size="19">5 inches wide</text>
+  <g font-size="22" font-weight="bold">
+    <text x="296" y="462" text-anchor="middle">1,600 × 900 pixels</text>
+    <text x="840" y="462" text-anchor="middle">900 ÷ 5 = 180 ppi</text>
+  </g>
+</svg>

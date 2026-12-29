@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 916 384" font-family="sans-serif" fill="#192F3E">
+<title>Click length and the interval between clicks</title>
+<desc>Each block lasts 60 milliseconds. Three clicks start at 0, 600 and 1200 milliseconds in the first row and 0, 300 and 600 milliseconds in the second. The quiet intervals are 540 and 240 milliseconds respectively.</desc>
+<rect width="916" height="384" fill="white"/>
+<text x="36" y="40" font-size="25" font-weight="bold">The same 60 ms click, twice as often</text>
+<path d="M168 96 V316 M318 96 V316 M468 96 V316 M618 96 V316 M768 96 V316" stroke="#C6D0D7" stroke-width="1.5" stroke-dasharray="4 5"/>
+<g fill="none" stroke="#29495D" stroke-width="2">
+<path d="M168 114 V102 H468 V114 M168 234 V222 H318 V234"/>
+<path d="M168 316 H828"/>
+</g>
+<g font-size="19" text-anchor="middle">
+<text x="318" y="88">600 ms between starts</text>
+<text x="243" y="209">300 ms</text>
+<text x="168" y="344">0</text><text x="318" y="344">300</text><text x="468" y="344">600</text><text x="618" y="344">900</text><text x="768" y="344">1200</text>
+</g>
+<g font-size="21" font-weight="bold">
+<text x="36" y="149">6° tilt</text>
+<text x="36" y="269">2° tilt</text>
+</g>
+<g fill="#DDE9EC">
+<rect x="198" y="121" width="270" height="42"/><rect x="498" y="121" width="270" height="42"/>
+<rect x="198" y="241" width="120" height="42"/><rect x="348" y="241" width="120" height="42"/>
+</g>
+<g fill="#205377">
+<rect x="168" y="121" width="30" height="42"/><rect x="468" y="121" width="30" height="42"/><rect x="768" y="121" width="30" height="42"/>
+<rect x="168" y="241" width="30" height="42"/><rect x="318" y="241" width="30" height="42"/><rect x="468" y="241" width="30" height="42"/>
+</g>
+<g text-anchor="middle" font-size="17">
+<text x="333" y="148">540 ms quiet</text><text x="258" y="268">240 ms quiet</text>
+<text x="498" y="372">Time in milliseconds</text>
+</g>
+</svg>

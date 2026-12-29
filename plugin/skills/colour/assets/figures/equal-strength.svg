@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" font-family="Helvetica, Arial, sans-serif">
+<title>Eight tags, equally strong and not</title>
+<desc>Top: eight tags with OKLCH lightness 0.80 and chroma 0.09. Bottom: the same words asked for lightness 0.65 and chroma 0.18. Five of these hues do not exist in sRGB and come out duller.</desc>
+<rect width="1200" height="330" fill="#FFFFFF"/>
+<g id="even"><text x="40" y="48" font-size="24" fill="#1F1F1F" >One lightness, one chroma that every hue can reach: 0.80 and 0.09</text><rect x="40" y="70" width="124" height="52" rx="8" fill="#F2A7A6"/><text x="102" y="104" font-size="21" fill="#1F1F1F" text-anchor="middle">Bread</text>
+<rect x="180" y="70" width="124" height="52" rx="8" fill="#E6B27F"/><text x="242" y="104" font-size="21" fill="#1F1F1F" text-anchor="middle">Cheese</text>
+<rect x="320" y="70" width="124" height="52" rx="8" fill="#C1C37E"/><text x="382" y="104" font-size="21" fill="#1F1F1F" text-anchor="middle">Herbs</text>
+<rect x="460" y="70" width="124" height="52" rx="8" fill="#8ECFA4"/><text x="522" y="104" font-size="21" fill="#1F1F1F" text-anchor="middle">Salad</text>
+<rect x="600" y="70" width="124" height="52" rx="8" fill="#71D0D5"/><text x="662" y="104" font-size="21" fill="#1F1F1F" text-anchor="middle">Fish</text>
+<rect x="740" y="70" width="124" height="52" rx="8" fill="#8CC4F4"/><text x="802" y="104" font-size="21" fill="#1F1F1F" text-anchor="middle">Drinks</text>
+<rect x="880" y="70" width="124" height="52" rx="8" fill="#BCB4F4"/><text x="942" y="104" font-size="21" fill="#1F1F1F" text-anchor="middle">Berries</text>
+<rect x="1020" y="70" width="124" height="52" rx="8" fill="#E3A8D5"/><text x="1082" y="104" font-size="21" fill="#1F1F1F" text-anchor="middle">Sweets</text></g>
+<g id="uneven"><text x="40" y="206" font-size="24" fill="#1F1F1F" >The same hues, too much asked: 0.65 and 0.18. Cheese to Drinks cannot reach it</text><rect x="40" y="228" width="124" height="52" rx="8" fill="#E85760"/><text x="102" y="262" font-size="21" fill="#1F1F1F" text-anchor="middle">Bread</text>
+<rect x="180" y="228" width="124" height="52" rx="8" fill="#D77100"/><text x="242" y="262" font-size="21" fill="#1F1F1F" text-anchor="middle">Cheese</text>
+<rect x="320" y="228" width="124" height="52" rx="8" fill="#989600"/><text x="382" y="262" font-size="21" fill="#1F1F1F" text-anchor="middle">Herbs</text>
+<rect x="460" y="228" width="124" height="52" rx="8" fill="#00AD5B"/><text x="522" y="262" font-size="21" fill="#1F1F1F" text-anchor="middle">Salad</text>
+<rect x="600" y="228" width="124" height="52" rx="8" fill="#00ADBA"/><text x="662" y="262" font-size="21" fill="#1F1F1F" text-anchor="middle">Fish</text>
+<rect x="740" y="228" width="124" height="52" rx="8" fill="#0096F4"/><text x="802" y="262" font-size="21" fill="#1F1F1F" text-anchor="middle">Drinks</text>
+<rect x="880" y="228" width="124" height="52" rx="8" fill="#9076F3"/><text x="942" y="262" font-size="21" fill="#1F1F1F" text-anchor="middle">Berries</text>
+<rect x="1020" y="228" width="124" height="52" rx="8" fill="#CF5DBA"/><text x="1082" y="262" font-size="21" fill="#1F1F1F" text-anchor="middle">Sweets</text></g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" fill="#172839" font-family="sans-serif" text-anchor="middle">
+  <title>Keep the outside of the counter still</title>
+  <desc>The outline extends to both guides. Removing the stroke and filling the same path loses one unit at each edge. A solid disc of radius nine fits again.</desc>
+  <rect width="780" height="320" fill="white"/>
+  <g font-size="23" font-weight="bold">
+    <text x="134" y="42">Outline</text>
+    <text x="390" y="42">Stroke removed</text>
+    <text x="646" y="42">Outside restored</text>
+  </g>
+  <g stroke="#197379" fill="none">
+    <path stroke-dasharray="5 4" d="M29 80H751M29 224H751"/>
+    <path d="M62 69V235M206 69V235M318 69V235M462 69V235M574 69V235M718 69V235"/>
+  </g>
+  <circle cx="134" cy="152" r="64" stroke="#172839" stroke-width="16" fill="none"/>
+  <circle cx="390" cy="152" r="64"/>
+  <circle cx="646" cy="152" r="72"/>
+  <g font-size="20">
+    <text x="134" y="268">18 units wide</text>
+    <text x="390" y="268">16 units wide</text>
+    <text x="646" y="268">18 units wide</text>
+  </g>
+</svg>

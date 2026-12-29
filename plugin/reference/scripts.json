@@ -1,0 +1,20 @@
+{
+  "lineStart": "。、，．！？；：」』）】》”’।॥〕〉］｝,.!?;:)]}",
+  "lineEnd": "「『（【《“‘〔〈［｛([{",
+  "lineSource": "W3C layout drafts for Chinese §6.1.1, Japanese §3.1.7, Hangul §7.1.2 and Indic §4.2",
+  "review": "The samples test rendering. No fluent-reader review has been recorded for the Kannada, Gurmukhi or Tamil examples.",
+  "samples": {
+    "Latin": {"text":"ÅÉÑ gjpq Łukasz Nguyễn", "lang":"en", "source":"Johnston, Writing & Illuminating & Lettering p.79. Test names chosen for extended Latin."},
+    "Vietnamese": {"text":"Ở ĐẤY ẨM ỨỚT Ngữ gỵ", "lang":"vi", "source":"Accent and descender test, project example"},
+    "Devanagari": {"text":"र्स्त्र्यौं द्ध्र्यु ट्ठ्यू क्षितिज स्कूल", "lang":"hi mr ne sa", "source":"Design With FontForge pp.169–170, Indic layout draft §3"},
+    "Arabic": {"text":"إلى مُؤَسَّسَةٍ", "lang":"ar ur", "source":"Arabic and Persian Layout Requirements draft §§4.3.7, 7.4"},
+    "Persian": {"text":"پژوهش ۴۵۶", "lang":"fa", "source":"Arabic and Persian Layout Requirements draft §6.1.2"},
+    "Japanese": {"text":"「朝の光」、こんにちは。", "lang":"ja", "source":"Japanese layout draft §§2.4.2, 3.1.7", "max":40, "height":[1.5,2]},
+    "Chinese": {"text":"《春天的故事》，你好。", "lang":"zh", "source":"Chinese layout draft §§1.2, 7.1.1", "min":10, "max":48, "height":[1.5,2]},
+    "Hangul": {"text":"오늘도 진료합니다", "lang":"ko", "source":"Hangul layout draft §7.1.1"},
+    "Tamil": {"text":"ஸ்ரீ க்ஷ", "lang":"ta", "source":"Indic layout draft §3, cluster test"},
+    "Kannada": {"text":"ಪ್ಪ ಕನ್ನಡ", "lang":"kn", "source":"Indic layout draft §3, cluster test"},
+    "Gurmukhi": {"text":"ਪੰਜਾਬੀ ਸ੍ਰੀ", "lang":"pa", "source":"Indic layout draft §3, cluster test"},
+    "Bengali": {"text":"শ্রী ক্ষিতিজ", "lang":"bn", "source":"Indic layout draft §3, cluster test"}
+  }
+}

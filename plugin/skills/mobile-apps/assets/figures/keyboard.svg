@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 390" font-family="sans-serif" fill="#202930">
+<title>Scroll the field and its error above the footer</title>
+<desc>Two matching views of the bottom part of a form. The keyboard starts at 476 dp. A fixed footer takes the 60 dp above it. Scrolling by 42 dp moves the error bottom from 450 to 408, leaving 8 dp clear.</desc>
+<rect width="870" height="390" fill="white"/>
+<g font-size="21" font-weight="bold">
+<text x="92" y="36">Error behind the footer</text>
+<text x="495" y="36">After scrolling 42 dp</text>
+</g>
+<g fill="#f1f4f6" stroke="#546672" stroke-width="1.5">
+<rect x="92" y="155" width="302" height="60" rx="5"/>
+<rect x="495" y="92" width="302" height="60" rx="5"/>
+</g>
+<g font-size="17">
+<text x="92" y="145">Delivery note</text>
+<text x="495" y="82">Delivery note</text>
+<text x="110" y="192">Leave at</text>
+<text x="513" y="129">Leave at</text>
+</g>
+<g>
+<rect x="495" y="161" width="302" height="33" fill="#f8e6dc"/>
+<text x="511" y="184" font-size="17" fill="#822e11">Add a drop-off point</text>
+</g>
+<g fill="#dee9ef">
+<path d="M92 206h302v90H92zM495 206h302v90H495z"/>
+</g>
+<rect x="92" y="224" width="302" height="33" stroke="#822e11" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+<g fill="#203d4c">
+<rect x="266" y="219" width="112" height="64" rx="6"/>
+<rect x="669" y="219" width="112" height="64" rx="6"/>
+</g>
+<g text-anchor="middle" font-size="17">
+<text x="322" y="257" fill="white">Save</text><text x="725" y="257" fill="white">Save</text>
+<text x="171" y="246" fill="#822e11">Hidden error</text>
+</g>
+<g fill="#47545e">
+<path d="M92 296h302v65H92zM495 296h302v65H495z"/>
+</g>
+<g fill="white" text-anchor="middle" font-size="18">
+<text x="243" y="335">Keyboard</text><text x="646" y="335">Keyboard</text>
+</g>
+<g text-anchor="end" font-size="16">
+<text x="78" y="211">416 dp</text>
+<text x="78" y="262" fill="#822e11">450 dp</text>
+<text x="78" y="301">476 dp</text>
+<text x="481" y="198">408 dp</text>
+</g>
+<path d="M393 257l101 -63" stroke="#822e11" stroke-width="1.5" stroke-dasharray="4 4"/>
+</svg>

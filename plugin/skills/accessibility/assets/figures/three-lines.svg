@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" fill="#172b34" font-family="sans-serif">
+<title>The same label in a fixed box and a growing box</title>
+<desc>Three lines set 30 pixels apart need 90 pixels. A fixed 60 pixel box loses the word wheel. A growing box displays the whole label and moves the Details button down by 30 pixels.</desc>
+<rect width="780" height="300" fill="white"/>
+<g transform="translate(26 0)">
+<text y="38" font-size="22" font-weight="bold">Fixed at 60px</text>
+<rect y="64" width="166" height="60" fill="#eaf0f2"/>
+<g font-size="20"><text x="12" y="86">Awaiting</text><text x="12" y="116">replacement</text></g>
+<path d="M177 64h18m-9 0v60m-9 0h18" stroke="#3b4c57" fill="none" stroke-width="2"/>
+<text x="203" y="101" font-size="18">60px</text>
+<rect y="136" width="166" height="44" rx="4" fill="#1d4552"/>
+<text x="83" text-anchor="middle" y="165" font-size="18" fill="white">Details</text>
+<text y="264" font-size="18">The last word is missing.</text>
+</g>
+<g transform="translate(417 0)">
+<text y="38" font-size="22" font-weight="bold">Minimum of 60px</text>
+<rect y="64" width="166" height="90" fill="#eaf0f2"/>
+<rect y="124" width="166" height="30" fill="#cee9de"/>
+<g font-size="20"><text x="12" y="86">Awaiting</text><text x="12" y="116">replacement</text><text x="12" y="146">wheel</text></g>
+<path d="M177 64h18m-9 0v90m-9 0h18" stroke="#3b4c57" fill="none" stroke-width="2"/>
+<text x="203" y="116" font-size="18">90px</text>
+<rect y="166" width="166" height="44" rx="4" fill="#1d4552"/>
+<text x="83" text-anchor="middle" y="195" font-size="18" fill="white">Details</text>
+<text y="264" font-size="18">The button moves down 30px.</text>
+</g>
+</svg>

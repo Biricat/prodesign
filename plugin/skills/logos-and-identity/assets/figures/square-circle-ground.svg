@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="Helvetica, Arial, sans-serif">
+<title>One mark in a square, a circle and on three grounds</title>
+<desc>The mark in a square at 68 percent of its height, in a circle at the same size with its corners cut off, in a circle at 50 percent with room around it, then on a light, a dark and a striped ground, where it stands on a solid panel.</desc>
+<rect width="1200" height="520" fill="#FFFFFF"/>
+<rect x="40" y="70" width="200" height="200" fill="#8F2F1F"/>
+<path transform="translate(49.3,79.3) scale(0.7556)" fill="#FFFFFF" d="M10 30H46L82 210H10Z M230 30H194L158 210H230Z M69.6 92H170.4L163.2 128Q160.8 140 148.8 140H91.2Q79.2 140 76.8 128Z"/>
+<circle cx="400" cy="170" r="100" fill="#8F2F1F"/><clipPath id="round"><circle cx="400" cy="170" r="100"/></clipPath><g clip-path="url(#round)"><path transform="translate(309.3,79.3) scale(0.7556)" fill="#FFFFFF" d="M10 30H46L82 210H10Z M230 30H194L158 210H230Z M69.6 92H170.4L163.2 128Q160.8 140 148.8 140H91.2Q79.2 140 76.8 128Z"/></g>
+<circle cx="660" cy="170" r="100" fill="#8F2F1F"/>
+<path transform="translate(593.3,103.3) scale(0.5556)" fill="#FFFFFF" d="M10 30H46L82 210H10Z M230 30H194L158 210H230Z M69.6 92H170.4L163.2 128Q160.8 140 148.8 140H91.2Q79.2 140 76.8 128Z"/>
+<text x="40" y="46" font-size="22" fill="#1F1F1F" font-weight="700">Square, 68%</text>
+<text x="300" y="46" font-size="22" fill="#1F1F1F" font-weight="700">Circle, 68%: cut</text>
+<text x="560" y="46" font-size="22" fill="#1F1F1F" font-weight="700">Circle, 50%: whole</text>
+<rect x="820" y="70" width="340" height="200" fill="none" stroke="#9A9A9A"/>
+<path transform="translate(923.3,103.3) scale(0.5556)" fill="#111111" d="M10 30H46L82 210H10Z M230 30H194L158 210H230Z M69.6 92H170.4L163.2 128Q160.8 140 148.8 140H91.2Q79.2 140 76.8 128Z"/>
+<path d="M908.9 100h162.2v140h-162.2Z" fill="none" stroke="#B5402B" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="820" y="46" font-size="22" fill="#1F1F1F" font-weight="700">Room around: one bank top</text>
+<rect x="40" y="350" width="320" height="140" fill="#F3EFE6"/>
+<path transform="translate(144.0,364.0) scale(0.4667)" fill="#8F2F1F" d="M10 30H46L82 210H10Z M230 30H194L158 210H230Z M69.6 92H170.4L163.2 128Q160.8 140 148.8 140H91.2Q79.2 140 76.8 128Z"/>
+<rect x="440" y="350" width="320" height="140" fill="#1F3B3A"/>
+<path transform="translate(544.0,364.0) scale(0.4667)" fill="#F3EFE6" d="M10 30H46L82 210H10Z M230 30H194L158 210H230Z M69.6 92H170.4L163.2 128Q160.8 140 148.8 140H91.2Q79.2 140 76.8 128Z"/>
+<g fill="#111111"><rect x="840" y="350" width="320" height="140" fill="#F2C230"/><path d="M840 490L910 350H945L875 490Z"/><path d="M910 490L980 350H1015L945 490Z"/><path d="M980 490L1050 350H1085L1015 490Z"/><path d="M1050 490L1120 350H1155L1085 490Z"/></g>
+<rect x="930" y="364" width="140" height="112" fill="#111111"/>
+<path transform="translate(949.3,369.3) scale(0.4222)" fill="#FFFFFF" d="M10 30H46L82 210H10Z M230 30H194L158 210H230Z M69.6 92H170.4L163.2 128Q160.8 140 148.8 140H91.2Q79.2 140 76.8 128Z"/>
+<text x="40" y="332" font-size="22" fill="#1F1F1F" font-weight="700">Light ground</text>
+<text x="440" y="332" font-size="22" fill="#1F1F1F" font-weight="700">Dark ground</text>
+<text x="840" y="332" font-size="22" fill="#1F1F1F" font-weight="700">Stripes: on a panel</text>
+</svg>
