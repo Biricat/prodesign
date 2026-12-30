@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk through the UX</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-bottom:9rem}
+body{margin:0;background:#fff;color:#1c1c1c;font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header,footer{max-width:76rem;margin:auto;padding:0 clamp(1rem,4vw,2.5rem)}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:2rem 0 .4rem;text-wrap:balance}
+h2{font-size:1.35rem;line-height:1.25;margin:3.5rem 0 .6rem;padding-top:1rem;border-top:1px solid #1c1c1c}
+h3{font-size:1.05rem;margin:1.6rem 0 .3rem}
+p{margin:.4rem 0;max-width:42rem}
+.quiet{color:#595959}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}
+[tabindex="-1"]:focus{outline:0}
+button:active{background:#d9d9d9!important;color:#1c1c1c!important}
+[hidden]{display:none!important}
+.days{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 .8rem;padding:0;border:0}
+.days button{min-height:2.75rem;padding:.4rem 1rem;border:1px solid #767676;background:#fff;text-align:left}
+.days button[aria-pressed=true],.screen>button.first{background:#1c1c1c;color:#fff;border-color:#1c1c1c}
+.stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem 2rem;align-items:start;background:#ececec;padding:1.5rem clamp(1rem,3vw,2rem);margin-top:1rem}
+.person{max-width:23rem;width:100%;justify-self:center;min-width:0}
+.person>h3{margin:0;display:flex;gap:.6rem;justify-content:space-between;align-items:baseline}
+.new{font-weight:400;font-size:.9rem;border:1px solid #1c1c1c;background:#fff;padding:0 .5rem;white-space:nowrap}
+.on{margin:0 0 .5rem;font-size:.9rem;color:#4d4d4d}
+.screen{background:#fff;border:1px solid #767676;min-height:27rem;padding:1.1rem;display:flex;flex-direction:column;gap:.75rem}
+.screen.message,.screen.call,.screen.paper,.screen.place{min-height:0}
+.screen.computer,.screen.tablet{min-height:22rem}
+.screen h4{margin:0;font-size:1.3rem;line-height:1.25}
+.screen p{margin:0}
+.screen small{font-size:.9rem;color:#4d4d4d}
+.screen ul{list-style:none;margin:0;padding:0}
+.screen li{border-top:1px solid #c6c6c6;padding:.7rem 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .8rem;align-items:center}
+.screen li:last-child{border-bottom:1px solid #c6c6c6}
+.screen li span{grid-column:1}
+.screen li button{grid-column:2;grid-row:1/span 2}
+.screen button{min-height:2.9rem;padding:.5rem 1rem;border:1px solid #1c1c1c;background:#fff;text-align:center}
+.screen label{display:grid;gap:.25rem}
+.screen input:not([type=radio]),.screen select{width:100%;min-height:2.75rem;border:1px solid #767676;background:#fff;padding:.4rem .6rem}
+.screen fieldset{border:0;margin:0;padding:0}
+.screen legend{padding:0 0 .2rem}
+.screen fieldset label{display:flex;gap:.6rem;align-items:center;min-height:2.75rem}
+.screen fieldset input{width:1.25rem;height:1.25rem;flex:none}
+.screen li.with{grid-template-columns:3.4rem minmax(0,1fr) auto}.screen li.with span{grid-column:2}.screen li.with button{grid-column:3}.screen li .picture{grid-column:1;grid-row:1/span 2;padding:.6rem .1rem;font-size:.8rem}
+.picture{border:1px dashed #767676;background:#f4f4f4;padding:1.6rem 1rem;text-align:center;color:#4d4d4d}
+.says{border-left:4px solid #1c1c1c;padding-left:.9rem;font-size:1.15rem}
+.events{margin-top:.9rem}details.events{border:0}.events summary{font-weight:400;font-size:.95rem}
+.events p{font-size:.9rem;color:#4d4d4d;margin:0 0 .3rem}
+.events button,.tool{display:block;width:100%;text-align:left;min-height:2.75rem;padding:.4rem .8rem;margin-top:.4rem;border:1px dashed #595959;background:transparent}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #1c1c1c;padding:.6rem 0;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.bar p{flex:1 1 10rem;max-width:none;margin:0}
+.bar .tool{width:auto;margin:0;border-style:solid;background:#fff}
+.bar .tool:disabled{opacity:.45;cursor:default}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:0 2rem}
+.why article{border-top:1px solid #c6c6c6;padding:.8rem 0}
+.why p{margin:.2rem 0}
+.why strong{display:block}
+details{border-top:1px solid #c6c6c6}details:last-child{border-bottom:1px solid #c6c6c6}summary{cursor:pointer;padding:.8rem 0;font-weight:600;min-height:2.75rem}
+.steps{margin:.2rem 0 1.4rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:1rem;padding:0;list-style:none}
+.steps>li{border:1px solid #c6c6c6;padding:.8rem;display:flex;flex-direction:column;gap:.4rem}
+.steps ul{list-style:disc;margin:0;padding-left:1.1rem;font-size:.95rem}
+.steps button{margin-top:auto;min-height:2.75rem;border:1px solid #767676;background:#fff}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-top:1px solid #c6c6c6}
+a{color:inherit}
+footer{padding-bottom:4rem}
+@media(max-width:44rem){.stage{margin-left:-1rem;margin-right:-1rem}.screen{min-height:20rem}table,tbody,tr,td{display:block}thead{display:none}td{border:0;padding:.1rem 0}tr{display:block;border-top:1px solid #c6c6c6;padding:.7rem 0}}
+@media print{.days,.bar,.events,.steps button{display:none}.stage{background:none;padding:0}}
+</style>
+<body>
+<header><h1 id="name"></h1><p id="promise"></p><p class="quiet">Order, words and behaviour. How it will look is still open.</p><p id="state" hidden></p></header>
+<main>
+<section aria-label="Walk through it">
+<div class="days" id="days" role="group" aria-label="Choose a day"></div>
+<p id="story"></p>
+<div class="stage" id="stage"></div>
+<div class="bar"><p id="told" aria-live="polite"></p><button class="tool" id="other" type="button" hidden></button><button class="tool" id="back" type="button">Back</button></div>
+<h3>Why it is like this</h3>
+<div class="why" id="why"></div>
+</section>
+<section><h2>Every screen</h2><div id="all"></div></section>
+<section id="rest"></section>
+</main>
+<footer></footer>
+<script>
+const D = /*DATA*/null;
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const ON = {phone: 'on the phone', tablet: 'on a tablet', computer: 'on the computer', watch: 'on the watch', call: 'a phone call', message: 'a message', paper: 'on paper', place: 'in the room'};
+const nodes = {};
+for (const [f, flow] of Object.entries(D.flows)) for (const [s, step] of Object.entries(flow.steps || {})) nodes[f + '/' + s] = {...step, flow: f, at: f + '/' + s};
+const people = Object.entries(D.people);
+const nameOf = who => D.people[who]?.name || D.people[who]?.who || who;
+const asSpec = go => typeof go === 'string' ? {to: go} : go;
+const has = Object.hasOwn;
+const starts = f => Object.entries(D.flows[f].starts || {}).map(([label, s]) => [label, s.includes('/') ? s : f + '/' + s]).filter(([, at]) => has(nodes, at));
+const local = (flow, to) => {
+  if (has(nodes, flow + '/' + to)) return flow + '/' + to;
+  if (to.includes('/')) return has(nodes, to) ? to : null;
+  return has(D.flows, to) ? starts(to)[0]?.[1] ?? null : null;
+};
+let vals = {...D.values};
+const say = s => String(s).replace(/\{([^{}]+)\}/g, (m, k) => Object.hasOwn(vals, k) ? vals[k] : m);
+const blank = o => Object.assign(Object.create(null), o);
+let now = blank(), back = blank(), fresh = new Set(), past = [], day = '', last = '', focus = null, joined = new Set();
+const keep = () => JSON.stringify({now, back, vals, joined: [...joined], fresh: [...fresh], last});
+const restore = s => { const o = JSON.parse(s); now = blank(o.now); back = blank(o.back); vals = o.vals; joined = new Set(o.joined); fresh = new Set(o.fresh); last = o.last; };
+
+function press(who, label, mine) {
+  const node = nodes[now[who]], spec = asSpec(node.go[label]);
+  past.push(keep());
+  fresh = new Set();
+  if (mine) for (const f of document.querySelectorAll(`[data-who="${CSS.escape(who)}"] [data-keeps]`)) { const v = f.tagName === 'INPUT' ? f.value : [...f.querySelectorAll('input:checked')].map(i => i.value).join(', '); if (v) vals[f.dataset.keeps] = v; }
+  Object.assign(vals, spec.set || {});
+  const calls = back[who] ||= [];
+  if (spec.to === '@exit') now[who] = null;
+  else if (spec.to === '@caller') now[who] = calls.pop() ?? null;
+  else {
+    const to = local(node.flow, spec.to);
+    if (to && nodes[to].flow !== node.flow && spec['back to']) calls.push(spec['back to'] === '@caller' ? node.at : local(node.flow, spec['back to']));
+    if (to) now[who] = to;
+  }
+  const other = [];
+  for (const [p, at] of Object.entries(spec.tells || {})) { now[p] = at; back[p] = []; fresh.add(p); other.push(nameOf(p)); }
+  last = (mine ? nameOf(who) + ': ' : '') + cap(say(label)) + '.' + (other.length ? ' ' + other.join(' and ') + ' can see something new.' : '');
+  focus = who;
+  draw();
+}
+
+function part(p, node, who, screen) {
+  const button = label => { const b = el('button', say(label)); b.type = 'button'; b.onclick = () => press(who, label, true); return b; };
+  if (p.title) screen.append(el('h4', say(p.title)));
+  if (p.text) screen.append(el('p', say(p.text)));
+  if (p.small) { const s = el('p'); s.append(el('small', say(p.small))); screen.append(s); }
+  if (p.says) screen.append(el('p', '“' + say(p.says) + '”', 'says'));
+  if (p.picture) screen.append(el('div', 'Picture: ' + say(p.picture), 'picture'));
+  if (p.list) {
+    const ul = el('ul');
+    for (const row of p.list) {
+      const li = el('li'), r = typeof row === 'string' ? {name: row} : row;
+      if (r.picture) { li.className = 'with'; const q = el('div', 'photo', 'picture'); q.title = say(r.picture); li.append(q); }
+      li.append(el('span', say(r.name)));
+      if (r.detail) { const d = el('span'); d.append(el('small', say(r.detail))); li.append(d); }
+      if (r.do) { const b = button(r.do); b.setAttribute('aria-label', say(r.do) + ', ' + say(r.name)); li.append(b); }
+      ul.append(li);
+    }
+    screen.append(ul);
+  }
+  if (p.ask) {
+    const id = 'q' + Math.random().toString(36).slice(2);
+    if (Array.isArray(p.options)) {
+      const f = el('fieldset'); f.append(el('legend', say(p.ask))); if (p.keeps) f.dataset.keeps = p.keeps;
+      const chosen = [].concat(p.value ?? []).map(v => say(v)), all = p.options.map(say), many = chosen.flatMap(v => all.includes(v) ? [v] : all.filter(o => (', ' + v + ', ').includes(', ' + o + ', ')));
+      all.forEach(o => { const l = el('label'), i = el('input'); i.type = p.several ? 'checkbox' : 'radio'; i.name = id; i.value = o; i.checked = many.includes(o); l.append(i, o); f.append(l); });
+      screen.append(f);
+    } else { const l = el('label', say(p.ask)), i = el('input'); if (p.keeps) i.dataset.keeps = p.keeps; i.type = ['number', 'date', 'time', 'tel'].includes(p.as) ? p.as : 'text'; if (p.value != null) i.value = p.as === 'time' ? say(p.value).replace(/^\d:/, '0$&') : say(p.value); l.append(i); screen.append(l); }
+  }
+  if (p.do) { const b = button(p.do); if (p.main) b.className = 'first'; screen.append(b); }
+}
+const labels = node => (node.shows || []).flatMap(p => [p.do, ...(p.list || []).map(r => r.do)]).filter(Boolean);
+
+function bringBack(who, title) {
+  const box = el('details', null, 'events');
+  box.append(el('summary', title));
+  for (const f of Object.keys(D.flows)) for (const [label, at] of starts(f)) {
+    if (nodes[at].who !== who) continue;
+    const b = el('button', cap(label)); b.type = 'button';
+    b.onclick = () => { past.push(keep()); fresh = new Set(); now[who] = at; back[who] = []; last = nameOf(who) + ': ' + cap(label) + '.'; focus = who; draw(); };
+    box.append(b);
+  }
+  return box;
+}
+function draw() {
+  $('stage').replaceChildren();
+  $('why').replaceChildren();
+  const seen = new Set(), idle = people.map(([w]) => w).filter(w => !now[w] && !joined.has(w));
+  const ordered = [...people.filter(([w]) => !idle.includes(w)), ...people.filter(([w]) => idle.includes(w))];
+  let rest = null;
+  for (const [who] of ordered) {
+    const box = el('section', null, 'person'), head = el('h3', nameOf(who)), node = nodes[now[who]];
+    box.dataset.who = who;
+    if (fresh.has(who)) head.append(el('span', 'new', 'new'));
+    box.append(head);
+    if (node) joined.add(who);
+    if (!node && idle.includes(who) && idle.length < people.length) {
+      if (!rest) { rest = el('section', null, 'person'); rest.append(el('h3', 'Not part of this yet')); $('stage').append(rest); }
+      rest.append(bringBack(who, nameOf(who)));
+      continue;
+    }
+    if (!node) {
+      box.append(el('p', 'not looking at the app', 'on'));
+      const scr = el('div', null, 'screen place');
+      scr.append(el('p', 'Nothing asks for attention.'));
+      box.append(scr);
+      box.append(bringBack(who, 'What can bring them back'));
+    } else {
+      const on = node.on || 'phone';
+      box.append(el('p', say(node.screen) + ', ' + ON[on], 'on'));
+      const scr = el('div', null, 'screen ' + on);
+      (node.shows || []).forEach(p => part(p, node, who, scr));
+      box.append(scr);
+      const events = Object.keys(node.go || {}).filter(l => !labels(node).includes(l));
+      if (events.length) {
+        const ev = el('div', null, 'events'); ev.append(el('p', 'What can also happen'));
+        for (const l of events) { const b = el('button', cap(say(l))); b.type = 'button'; b.onclick = () => press(who, l, false); ev.append(b); }
+        box.append(ev);
+      }
+      for (const w of [].concat(node.why || [])) {
+        if (seen.has(w)) continue; seen.add(w);
+        const n = D.needs.find(x => x.id === w), a = el('article');
+        if (n) { a.append(el('strong', n.title), el('p', n.so)); const e = el('p', n.because + ' ', 'quiet'); e.append(...proof(n)); a.append(e); }
+        else a.append(el('p', w));
+        $('why').append(a);
+      }
+    }
+    $('stage').append(box);
+  }
+  $('told').textContent = last;
+  $('back').disabled = !past.length;
+  const next = [...fresh][0];
+  $('other').hidden = !next;
+  if (next) { $('other').textContent = 'See ' + nameOf(next); $('other').onclick = () => { const h = $('stage').querySelector(`[data-who="${CSS.escape(next)}"] h3`); h.scrollIntoView({block: 'start'}); h.tabIndex = -1; h.focus({preventScroll: true}); }; }
+  document.querySelectorAll('#days button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.day === day)));
+  if (focus) { const h = $('stage').querySelector(`[data-who="${CSS.escape(focus)}"] h3`); h.tabIndex = -1; h.focus({preventScroll: true}); focus = null; }
+}
+function proof(n) {
+  const out = [document.createTextNode('(' + n.sure)];
+  for (const id of n.from || []) { const s = D.sources.find(x => x.id === id); if (!s) continue; out.push(document.createTextNode(', ')); if (/^https?:/.test(s.url)) { const a = el('a', s.title); a.href = s.url; a.rel = 'noreferrer'; out.push(a); } else out.push(document.createTextNode(s.title)); }
+  out.push(document.createTextNode(')'));
+  return out;
+}
+function open(name) { day = name; const d = D.days[name]; now = blank(); back = blank(); vals = {...D.values}; joined = new Set(); fresh = new Set(); past = []; last = ''; for (const [who] of people) now[who] = d.start[who] || null; $('story').textContent = d.story; draw(); }
+
+$('name').textContent = document.title = D.name;
+$('promise').textContent = D.promise;
+if (D.unfinished || D.open.length) { $('state').hidden = false; $('state').textContent = 'Not finished: ' + [D.unfinished && D.unfinished + ' faults', D.open.length && 'open areas ' + D.open.join(', ')].filter(Boolean).join(', ') + '.'; }
+for (const name of Object.keys(D.days)) { const b = el('button', name); b.type = 'button'; b.dataset.day = name; b.onclick = () => open(name); $('days').append(b); }
+$('back').onclick = () => { restore(past.pop()); draw(); };
+
+for (const [f, flow] of Object.entries(D.flows)) {
+  const group = el('details'), many = Object.keys(flow.steps || {}).length;
+  group.append(el('summary', (flow.goal || f) + ', ' + many + (many === 1 ? ' screen' : ' screens')));
+  const ol = el('ol', null, 'steps');
+  for (const node of Object.values(nodes).filter(n => n.flow === f)) {
+    const li = el('li'), ul = el('ul');
+    li.append(el('strong', node.screen), el('span', nameOf(node.who) + ', ' + ON[node.on || 'phone'], 'quiet'));
+    for (const [label, go] of Object.entries(node.go || {})) {
+      const to = asSpec(go).to, at = to.startsWith('@') ? null : local(f, to);
+      ul.append(el('li', cap(label) + ' → ' + (to === '@exit' ? 'leaves' : to === '@caller' ? 'back' : at ? nodes[at].screen : 'not known yet')));
+    }
+    li.append(ul);
+    const b = el('button', 'See it'); b.type = 'button'; b.setAttribute('aria-label', 'See ' + node.screen);
+    b.onclick = () => { past.push(keep()); fresh = new Set(); now[node.who] = node.at; last = ''; focus = node.who; draw(); $('stage').scrollIntoView({block: 'start'}); };
+    li.append(b); ol.append(li);
+  }
+  group.append(ol); $('all').append(group);
+}
+const rest = $('rest'), section = title => rest.append(el('h2', title)), line = t => rest.append(el('p', t));
+if (D.ask) { section('Your decision'); line(D.ask); }
+const left = Object.entries(D.left);
+if (left.length) { section('Left out on purpose'); const ul = el('ul'); for (const [k, v] of left) { const n = D.needs.find(x => x.id === k); ul.append(el('li', (n ? n.title : k) + '. ' + v)); } rest.append(ul); }
+const guesses = [...D.guesses, ...D.needs.filter(n => n.sure === 'a guess').map(n => n.title + '. ' + n.because)];
+if (guesses.length) { section('What is only a guess'); const ul = el('ul'); guesses.forEach(g => ul.append(el('li', g))); rest.append(ul); }
+if (D.tests.length) {
+  section('Try this with people first');
+  const t = el('table'), h = el('thead'), r = el('tr'), b = el('tbody'); r.append(el('th', 'What to find out'), el('th', 'How')); h.append(r); t.append(h, b);
+  for (const x of D.tests) { const row = el('tr'); row.append(el('td', x.find), el('td', x.how)); b.append(row); } rest.append(t);
+}
+section('What it rests on');
+line('Nobody was asked for this. It comes from what others published, and does not replace talking to people.');
+const src = el('ul');
+for (const s of D.sources) { const li = el('li'); if (/^https?:/.test(s.url)) { const a = el('a', s.title); a.href = s.url; a.rel = 'noreferrer'; li.append(a); } else li.append(s.title); li.append(' ' + s.who + '. ' + ({full: 'Read in full', summary: 'Read as a summary', snippet: 'Only seen in a search result'})[s.read] + (s.closed ? '. It could not be opened a second time.' : s.checked ? '.' : ', opened once.')); src.append(li); }
+rest.append(src);
+if (D.missing.length) { rest.append(el('h3', 'What could not be seen')); const ul = el('ul'); D.missing.forEach(m => ul.append(el('li', m))); rest.append(ul); }
+open(Object.keys(D.days)[0]);
+</script>
+</body>
+</html>

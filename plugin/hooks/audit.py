@@ -1,5 +1,6 @@
 """A private, evidence-based audit. Questions and kinds live in skills/audit."""
 import base64
+import contextlib
 import datetime
 import hashlib
 import json
@@ -125,7 +126,7 @@ def save(path, content):
 
 def private_dir(path):
     if path.is_symlink():
-        raise ValueError("Use a local audit directory without symbolic links.")
+        raise ValueError(f"Use a local {path.name} directory without symbolic links.")
     path.mkdir(mode=0o700, exist_ok=True)
     return path
 
@@ -746,6 +747,30 @@ def execute(args, audits, data):
     print(message)
 
 
+@contextlib.contextmanager
+def locked(folder, name):
+    """A private folder that git ignores. Concurrent agents wait for each other."""
+    if Path(folder).is_symlink():
+        raise ValueError("Use a local .prodesign directory.")
+    place = private_dir(Path(folder) / name)
+    ignore = place / ".gitignore"
+    if ignore.is_symlink():
+        raise ValueError(f"Use a local ignore file in {name}.")
+    with ignore.open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        lock.seek(0)
+        if b"*" not in lock.read().splitlines():
+            lock.write(b"\n*\n")
+            lock.flush()
+        yield place
+
+
 def run(args):
     try:
         data = None
@@ -758,25 +783,7 @@ def run(args):
             folder = store.find(os.getcwd())
             if not folder or not (Path(folder) / "audits").is_dir():
                 raise ValueError(f"Run {store.command()} audit start first.")
-        if Path(folder).is_symlink():
-            raise ValueError("Use a local .prodesign directory.")
-        audits = private_dir(Path(folder) / "audits")
-        ignore = audits / ".gitignore"
-        if ignore.is_symlink():
-            raise ValueError("Use a local audit ignore file.")
-        # Keep concurrent agents from overwriting each other's findings.
-        with ignore.open("a+b") as lock:
-            if os.name == "nt":
-                import msvcrt
-                lock.seek(0)
-                msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
-            else:
-                import fcntl
-                fcntl.flock(lock, fcntl.LOCK_EX)
-            lock.seek(0)
-            if b"*" not in lock.read().splitlines():
-                lock.write(b"\n*\n")
-                lock.flush()
+        with locked(folder, "audits") as audits:
             execute(args, audits, data)
     except (ValueError, OSError, KeyError, TypeError) as err:
         sys.exit(str(err))

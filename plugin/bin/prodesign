@@ -452,6 +452,8 @@ def main():
     areas.add(commands)
     import audit
     audit.add(commands)
+    import explore
+    explore.add(commands)
     import flows
     flows.add(commands)
 

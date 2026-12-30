@@ -30,6 +30,7 @@ Each name points inside the plugin. If `prodesign:colour` is missing from the sk
 
 | The work is about | Open |
 |---|---|
+| **An app or a new part that does not exist yet:** what its UX has to be, worked out from research and given as screens to walk through | `prodesign:explore` |
 | **Finding out what is wrong** with an app, a site, a screen, a task, a brand or a printed piece: audits, reviews, checks before release | `prodesign:audit`. It goes through all the skills that fit |
 | What happens before, between and after screens: onboarding, sign-in, paywalls, buying, cancelling, coming back, dead ends, the structure of an app | `prodesign:user-flows` |
 | Screens, forms, lists, tables, navigation, search, settings, and buttons that do nothing or the wrong thing | `prodesign:interface-design` |
@@ -58,7 +59,7 @@ Each name points inside the plugin. If `prodesign:colour` is missing from the sk
 - "Our sign or notice is ignored": first `prodesign:ideas-and-critique`, the question behind the order
 
 **Work that needs more than one:** let one lead and borrow single files from the others.
-- **New app or site:** user-flows first, for the main flow and its detours. Then interface-design leads, for a phone app together with mobile-apps. Then interface-words, layout, colour, and accessibility before it is done.
+- **New app or site:** explore, if the user has an idea and no UX yet. With a UX at hand user-flows first, for the main flow and its detours. Then interface-design leads, for a phone app together with mobile-apps. Then interface-words, layout, colour, and accessibility before it is done.
 - **Event:** ideas-and-critique, then posters-and-advertising, then packaging-and-print for the files.
 - **New shop or club:** logos-and-identity, then colour and typography for its rules, then the things it needs.
 - **Report:** charts-and-maps for the figures, magazines-and-books for the pages.
@@ -84,6 +85,7 @@ Append one command at a time.
 | Find a check or a file for a task, and read it | `find "table with bulk actions"`, then `show <id>` |
 | Find a component, colour or timing the project already has | `parts "button"` |
 | See a changed page: how it looks, its other moments, how it answers a press. Enough for most work | `see` and an address on this computer or an HTML file |
+| Work out the UX of a new app, area by area | `explore start`, `explore next`, `explore show` |
 | See the flows of the project, their dead ends and what belongs to no superflow | `flows check`, `flows map` |
 | See an app screen | `see <screen file>`, such as `see lib/orders.dart`. With a simulator or emulator it prints the commands to take the pictures there. `see --preview <screen file>` draws four versions at once where Flutter or React Native can: small phone, usual, text twice as large, dark |
 | See what is on a phone right now, or any picture | `look` and `iphone`, `android` or a picture. A real phone only after the user said yes to exactly that picture, with `--said "<their words>"` |

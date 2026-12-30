@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
+import unicodedata
 
 import store
 
@@ -29,7 +30,12 @@ def validate(data):
             raise ValueError(f"{at} needs {expected}")
 
     def word(value):
-        return isinstance(value, str) and value.strip() and value.isprintable()
+        """Something to read. Joiners inside a word are fine, signs that turn the text around or break the line are not."""
+        if not isinstance(value, str):
+            return False
+        kinds = [unicodedata.category(c) for c in value]
+        return any(k not in ("Cf", "Zs") for k in kinds) and not {"Cc", "Cs", "Zl", "Zp"} & set(kinds) \
+            and not re.search("[\u202a-\u202e\u2066-\u2069]", value)
 
     def fields(obj, at, *props):
         require(isinstance(obj, dict), at, "an object")

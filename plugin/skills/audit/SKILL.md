@@ -65,7 +65,7 @@ For a large product, share the areas among helpers if you may use them. Each tak
 
 ## Leave alone
 
-A single known fault needs no audit: go to the skill for it. An opinion on a draft is `ideas-and-critique`. Watching real people is `research-with-people`, and an audit does not replace it.
+An app that does not exist yet: `explore`. A single known fault needs no audit: go to the skill for it. An opinion on a draft is `ideas-and-critique`. Watching real people is `research-with-people`, and an audit does not replace it.
 
 ## References
 

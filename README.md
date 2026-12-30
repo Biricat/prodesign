@@ -1,6 +1,6 @@
 # prodesign
 
-A plugin for Claude Code and Codex that finds what is wrong with a design, says why, and helps repair it. It covers apps, websites, words, posters, print, logos, charts and signs.
+A plugin for Claude Code and Codex that finds what is wrong with a design, says why, and helps repair it. For an app that doesn't exist yet, it works out the UX. It covers apps, websites, words, posters, print, logos, charts and signs.
 
 ## Install
 
@@ -44,9 +44,19 @@ The audit goes through the areas that fit, one at a time, such as the main tasks
 
 There are audits for whole apps on iPhone and Android, websites, single screens, single tasks, looks, accessibility, brands, printed pieces, reports and signs in buildings. A whole app takes a while and uses a good part of your plan's limits. Begin with one screen or one task if you only want to try it.
 
+## Only an idea so far?
+
+Describe the app in a few sentences:
+
+> Explore an app for our building. 14 flats share two washing machines, and people get angry with each other.
+
+You get its UX as a page you can press through: every screen, what is on it, what happens after each press, and what the other people in the app see. It covers a usual day, the first day and the days it goes wrong. Behind each screen stands the need it serves, with a link to the study or page it comes from. Guesses are marked as guesses. Arrangement and look come later, and you choose them.
+
+It rests on what others have published and doesn't replace talking to real people. It takes a while, like a whole audit.
+
 ## What else it does
 
-- **20 skills** for user flows, interfaces, mobile apps, motion, accessibility, wording, colour, type, layout, logos, icons, posters, books, packaging, signs, charts, ideas and research with people. The right ones are picked from what you ask for.
+- **21 skills** for exploring, user flows, interfaces, mobile apps, motion, accessibility, wording, colour, type, layout, logos, icons, posters, books, packaging, signs, charts, ideas and research with people. The right ones are picked from what you ask for.
 - **It asks before it builds.** A new screen or product is held back until someone has said what it is for and chosen how it is arranged.
 - **It remembers.** What you decide is saved in the project, so nobody asks twice.
 - **It looks at the result.** Pages are opened, measured and used by keyboard before the agent says it is done.
@@ -60,7 +70,7 @@ Everything stays on your computer. The plugin sends nothing anywhere. Your agent
 In each project it makes a folder `.prodesign`:
 
 - `decisions.jsonl` holds what was decided, with your words, and who decided. **It is meant to be shared with the project,** so look at it before you push to a public repository.
-- `audits/` holds the audit reports. They are not kept out of git either, so add the folder to your `.gitignore` if the faults should stay private.
+- `audits/` and `explorations/` hold audit reports and explorations. They are kept out of git.
 - `log.jsonl` holds your messages to the agent. It is kept out of git unless you choose to share it.
 
 Rules that count for you in every project are in `~/.prodesign`.

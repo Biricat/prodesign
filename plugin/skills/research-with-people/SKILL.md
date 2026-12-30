@@ -63,7 +63,7 @@ The command cannot tell you what people understood. If nobody took part, say so 
 
 ## Leave alone
 
-Keep the user's goals, approved wording and prior decisions. Explain any limits on what the answers can show. For a review by eye see `ideas-and-critique`. For changes to product copy see `interface-words`. Small studies can miss important failures.
+Reading what others found, before an app exists: `explore`. Keep the user's goals, approved wording and prior decisions. Explain any limits on what the answers can show. For a review by eye see `ideas-and-critique`. For changes to product copy see `interface-words`. Small studies can miss important failures.
 
 ## References
 

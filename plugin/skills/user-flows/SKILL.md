@@ -68,7 +68,7 @@ For a small change only follow the flow it touches, one step before and one afte
 
 ## Leave alone
 
-One screen: `interface-design`. Sheets, swipes and system Back: `mobile-apps`. The words on buttons: `interface-words`. Watching people: `research-with-people`.
+An app that is only an idea: `explore`, which writes the first flows. One screen: `interface-design`. Sheets, swipes and system Back: `mobile-apps`. The words on buttons: `interface-words`. Watching people: `research-with-people`.
 
 ## References
 
