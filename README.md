@@ -1,6 +1,44 @@
 # prodesign
 
-A plugin for Claude Code and Codex that finds what is wrong with a design, says why, and helps repair it. For an app that doesn't exist yet, it works out the UX. It covers apps, websites, words, posters, print, logos, charts and signs.
+**AI agents make designs that look finished. prodesign makes your agent use them the way people will, find where they fail, and repair that.**
+
+A plugin for Claude Code and Codex. It covers apps, websites, words, posters, print, logos, charts and signs, and it can work out the UX of an app that doesn't exist yet.
+
+[Install it](#install) · [Try an example](https://biricat.github.io/prodesign/laundry.html)
+
+## How it helps
+
+These pairs come from the same AI model. An agent got a request and made the first draft. Then an agent with prodesign got that draft and the same request, used it as people would, and repaired what failed them.
+
+### A sign for drivers, read at night
+
+A town switches off its street lights so that people can see the stars. This sign stands at the car park.
+
+| Without prodesign | With prodesign |
+|---|---|
+| ![A black sign. The largest words are: Lights off. Much smaller below: Drive at walking pace. Park, then headlights off.](docs/images/sign-without.png) | ![A black sign with three equally large lines: Drive slowly. Park first. Then lights off.](docs/images/sign-with.png) |
+
+From far away a driver can only read "Lights off", and people may be lying on blankets ahead. Now the largest words stand in the order a driver needs them.
+
+### An app for 3 am
+
+Two parents track a newborn's feeds, one hand free. One of them taps **Left**. This is the next screen.
+
+| Without prodesign | With prodesign |
+|---|---|
+| ![The screen says: Feeding on Right.](docs/images/app-without.png) | ![The screen says: Feeding on Left.](docs/images/app-with.png) |
+
+The first draft looked just as finished. But both halves led to the same screen, so the wrong side was on record.
+
+### A shop that rents out ladders
+
+Someone wants to clean a gutter that is 3 m up, and asks the website which ladder to take.
+
+| Without prodesign | With prodesign |
+|---|---|
+| ![The website recommends the 4 m leaning ladder.](docs/images/ladder-without.png) | ![The website recommends the 3 m step ladder.](docs/images/ladder-with.png) |
+
+At a gutter this low, the leaning ladder can only lean on the gutter. The safety tag on that same ladder says never to do that. No single screen shows this fault. You find it when you use the website and the tag together, like a customer.
 
 ## Install
 
@@ -32,7 +70,7 @@ Start a new session afterwards. Codex runs a plugin's automatic checks only afte
 
 ## Start with an audit
 
-Open your project and ask in your own words:
+You already have an app, a site or a flyer? Open your project and ask in your own words:
 
 > Audit my iOS app.
 
@@ -50,6 +88,10 @@ Describe the app in a few sentences:
 
 > Explore an app for our building. 14 flats share two washing machines, and people get angry with each other.
 
+![Two phone screens side by side. Mira reads: Machine 1 should be done since 19:20. The neighbour was told and has not answered. Jon reads: Your wash was done at 19:20. A neighbour is waiting. From 19:35 they may put it in your basket.](docs/images/explore.png)
+
+**[Press through this example](https://biricat.github.io/prodesign/laundry.html).** An agent made it with prodesign from a short request like this one. Choose "The wash is done and nobody comes", and press the buttons for both neighbours.
+
 You get its UX as a page you can press through: every screen, what is on it, what happens after each press, and what the other people in the app see. It covers a usual day, the first day and the days it goes wrong. Behind each screen stands the need it serves, with a link to the study or page it comes from. Guesses are marked as guesses. Arrangement and look come later, and you choose them.
 
 It rests on what others have published and doesn't replace talking to real people. It takes a while, like a whole audit.
@@ -62,6 +104,12 @@ It rests on what others have published and doesn't replace talking to real peopl
 - **It looks at the result.** Pages are opened, measured and used by keyboard before the agent says it is done.
 
 If a check gets in your way, `prodesign settings` lists them all and how strict each one is. Ask your agent to change one.
+
+## What we know, and what we don't
+
+- **It finds faults that matter.** In 20 drafts like the ones above it named 69 faults and solved 65. The agent that found them also judged them. We checked the ones shown here again ourselves, not all 69.
+- **It doesn't make a single design prettier.** In a blind comparison of 19 pairs, made with an earlier version, the one with prodesign was chosen 11 times. Chance would give about 10.
+- **No study with real people shows a better UX yet.** If you try it on something real, tell us what it found and what it missed.
 
 ## What it saves, and where
 
@@ -77,16 +125,20 @@ Rules that count for you in every project are in `~/.prodesign`.
 
 ## Update or remove
 
+**Claude Code:**
+
 ```bash
 claude plugin marketplace update prodesign && claude plugin update prodesign@prodesign
 ```
 
 ```bash
-codex plugin marketplace upgrade prodesign
+claude plugin uninstall prodesign@prodesign
 ```
 
+**Codex:**
+
 ```bash
-claude plugin uninstall prodesign@prodesign
+codex plugin marketplace upgrade prodesign && codex plugin add prodesign@prodesign
 ```
 
 ```bash
